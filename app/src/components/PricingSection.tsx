@@ -1,10 +1,11 @@
-import { Check, ExternalLink, Info, KeyRound } from 'lucide-react';
+import { Check, ExternalLink, KeyRound, Mail } from 'lucide-react';
 import {
   CHECKOUT_URL,
   CN_CHECKOUT_URL,
   isCheckoutConfigured,
   isCnCheckoutConfigured,
   PRICING,
+  SUPPORT_EMAIL,
 } from '../config/commerce';
 import type { Locale, Translations } from '../i18n/translations';
 
@@ -119,12 +120,15 @@ export function PricingSection({
                   )}
                 </div>
               ) : (
-                <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">
-                  <div className="flex items-center gap-1.5 font-semibold">
-                    <Info className="h-3.5 w-3.5 text-amber-600" />
+                <div className="space-y-2">
+                  <a
+                    href={`mailto:${SUPPORT_EMAIL || 'plusnb88@gmail.com'}?subject=ScrubSheet%20Pro%20Lifetime%20License`}
+                    className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-slate-900 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800"
+                  >
+                    <Mail className="h-4 w-4" />
                     <span>{t.checkoutUnconfiguredTitle}</span>
-                  </div>
-                  <p className="mt-1 leading-relaxed text-amber-800">
+                  </a>
+                  <p className="text-center text-[11px] leading-relaxed text-slate-500">
                     {t.checkoutUnconfiguredDesc}
                   </p>
                 </div>

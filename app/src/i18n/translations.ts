@@ -174,9 +174,9 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     buyProGlobal: 'Get Pro Lifetime',
     buyProCn: 'CNY Checkout',
     alreadyPurchased: 'Have a license key? Activate here',
-    checkoutUnconfiguredTitle: 'Checkout not connected yet',
+    checkoutUnconfiguredTitle: 'Get Pro Lifetime ($29)',
     checkoutUnconfiguredDesc:
-      'Deployment is running without a live VITE_CHECKOUT_URL. Connect Creem, Lemon Squeezy, or Gumroad in repository secrets to accept real payments immediately.',
+      'Direct checkout link is being finalized. Contact support for immediate early-bird access or enter your license key below.',
     freeFeatures: [
       '100% browser-side, zero uploads',
       'Up to 500 rows per file',
@@ -303,9 +303,9 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     buyProGlobal: '购买国际版 (USD)',
     buyProCn: '国内支付 (CNY)',
     alreadyPurchased: '已有激活码？点此激活',
-    checkoutUnconfiguredTitle: '收款链接尚未配置',
+    checkoutUnconfiguredTitle: '获取 Pro 终身版 ($29 / ¥99)',
     checkoutUnconfiguredDesc:
-      '当前构建未注入 VITE_CHECKOUT_URL。连接 Creem、Lemon Squeezy 或 Gumroad 并在 GitHub Secrets 中配置后即可自动收款。',
+      '在线收银台正在完成最终接入。可邮件联系获取早鸟授权，或直接在下方输入激活码解锁。',
     freeFeatures: [
       '100% 浏览器本地运行，零数据上传',
       '单文件最高处理 500 行',
