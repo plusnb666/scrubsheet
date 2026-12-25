@@ -16,6 +16,7 @@ export const PAYMENT_PROVIDER: PaymentProvider =
 
 export const CHECKOUT_URL = (import.meta.env.VITE_CHECKOUT_URL ?? '').trim();
 export const CN_CHECKOUT_URL = (import.meta.env.VITE_CN_CHECKOUT_URL ?? '').trim();
+export const CREEM_PRODUCT_ID = (import.meta.env.VITE_CREEM_PRODUCT_ID ?? '').trim();
 export const LEMON_STORE_ID = (import.meta.env.VITE_LEMON_STORE_ID ?? '').trim();
 export const GUMROAD_PRODUCT_ID = (import.meta.env.VITE_GUMROAD_PRODUCT_ID ?? '').trim();
 export const LICENSE_PROXY_URL = (import.meta.env.VITE_LICENSE_PROXY_URL ?? '').trim().replace(/\/+$/, '');
@@ -31,6 +32,6 @@ export const isCnCheckoutConfigured = Boolean(
 );
 
 export const isLicenseApiConfigured =
-  (PAYMENT_PROVIDER === 'creem' && Boolean(LICENSE_PROXY_URL)) ||
+  PAYMENT_PROVIDER === 'creem' ||
   PAYMENT_PROVIDER === 'lemonsqueezy' ||
   (PAYMENT_PROVIDER === 'gumroad' && Boolean(GUMROAD_PRODUCT_ID));

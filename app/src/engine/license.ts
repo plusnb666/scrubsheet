@@ -1,4 +1,5 @@
 import {
+  CREEM_PRODUCT_ID,
   GUMROAD_PRODUCT_ID,
   LICENSE_PROXY_URL,
   PAYMENT_PROVIDER,
@@ -67,14 +68,11 @@ export async function activateLicenseKey(rawKey: string): Promise<ActivationResu
   }
 
   if (PAYMENT_PROVIDER === 'creem') {
-    if (!LICENSE_PROXY_URL) {
-      return {
-        success: false,
-        error: 'Creem license proxy URL (VITE_LICENSE_PROXY_URL) is not configured yet.',
-      };
-    }
+    const endpoint = LICENSE_PROXY_URL
+      ? `${LICENSE_PROXY_URL}/activate`
+      : 'https://api.creem.io/v1/client/licenses/activate';
     try {
-      const response = await fetch(`${LICENSE_PROXY_URL}/activate`, {
+      const response = await fetch(endpoint, {
         method: 'POST',
         headers: {
           Accept: 'application/json',
@@ -88,10 +86,14 @@ export async function activateLicenseKey(rawKey: string): Promise<ActivationResu
       const data = (await response.json()) as {
         valid?: boolean;
         status?: string;
-        instance_id?: string;
+        product_id?: string;
+        instance?: { id?: string };
+        message?: string;
         error?: string;
       };
-      if (data.valid) {
+      const matchesProduct =
+        !CREEM_PRODUCT_ID || !data.product_id || data.product_id === CREEM_PRODUCT_ID;
+      if (response.ok && (data.valid === true || data.status === 'active') && matchesProduct) {
         const license: StoredLicense = {
           key,
           provider: 'creem',
@@ -102,12 +104,12 @@ export async function activateLicenseKey(rawKey: string): Promise<ActivationResu
       }
       return {
         success: false,
-        error: data.error || 'License key is invalid or inactive.',
+        error: data.error || data.message || 'License key is invalid or inactive.',
       };
     } catch {
       return {
         success: false,
-        error: 'Unable to reach license activation proxy. Check your connection.',
+        error: 'Unable to reach Creem license server. Check your connection.',
       };
     }
   }
