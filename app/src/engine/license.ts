@@ -1,5 +1,6 @@
 import {
   GUMROAD_PRODUCT_ID,
+  LICENSE_PROXY_URL,
   PAYMENT_PROVIDER,
   type PaymentProvider,
 } from '../config/commerce';
@@ -63,6 +64,52 @@ export async function activateLicenseKey(rawKey: string): Promise<ActivationResu
     };
     saveStoredLicense(devLicense);
     return { success: true, license: devLicense };
+  }
+
+  if (PAYMENT_PROVIDER === 'creem') {
+    if (!LICENSE_PROXY_URL) {
+      return {
+        success: false,
+        error: 'Creem license proxy URL (VITE_LICENSE_PROXY_URL) is not configured yet.',
+      };
+    }
+    try {
+      const response = await fetch(`${LICENSE_PROXY_URL}/activate`, {
+        method: 'POST',
+        headers: {
+          Accept: 'application/json',
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          key,
+          instance_name: 'scrubsheet-web',
+        }),
+      });
+      const data = (await response.json()) as {
+        valid?: boolean;
+        status?: string;
+        instance_id?: string;
+        error?: string;
+      };
+      if (data.valid) {
+        const license: StoredLicense = {
+          key,
+          provider: 'creem',
+          activatedAt: new Date().toISOString(),
+        };
+        saveStoredLicense(license);
+        return { success: true, license };
+      }
+      return {
+        success: false,
+        error: data.error || 'License key is invalid or inactive.',
+      };
+    } catch {
+      return {
+        success: false,
+        error: 'Unable to reach license activation proxy. Check your connection.',
+      };
+    }
   }
 
   if (PAYMENT_PROVIDER === 'lemonsqueezy') {

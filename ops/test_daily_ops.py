@@ -1,7 +1,10 @@
 import datetime as dt
+import io
+import json
 import sys
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -58,6 +61,44 @@ class DailyOpsTests(unittest.TestCase):
         self.assertTrue(any("CRITICAL" in a for a in alerts))
         self.assertTrue(any("VALIDATION_GATE" in a for a in alerts))
         self.assertTrue(any("BUDGET_EXCEEDED" in a for a in alerts))
+
+    def test_fetch_creem_transactions_filters_paid_and_ingests(self):
+        fake_payload = {
+            "items": [
+                {
+                    "id": "tx_001",
+                    "status": "paid",
+                    "amount_paid": 2900,
+                    "fee": 150,
+                    "created_at": 1766620800,
+                    "product": {"name": "ScrubSheet Pro Lifetime"},
+                },
+                {
+                    "id": "tx_002",
+                    "status": "refunded",
+                    "amount_paid": 2900,
+                    "fee": 0,
+                    "created_at": 1766620800,
+                },
+            ]
+        }
+        fake_resp = mock.MagicMock()
+        fake_resp.read.return_value = json.dumps(fake_payload).encode("utf-8")
+        fake_resp.__enter__.return_value = fake_resp
+        with mock.patch("urllib.request.urlopen", return_value=fake_resp) as mocked:
+            orders = daily_ops.fetch_creem_transactions("creem_test_abc")
+            req_arg = mocked.call_args[0][0]
+            self.assertIn("test-api.creem.io", req_arg.full_url)
+            self.assertEqual(req_arg.get_header("X-api-key"), "creem_test_abc")
+        self.assertEqual(len(orders), 1)
+        self.assertEqual(orders[0]["id"], "creem-tx_001")
+        self.assertEqual(orders[0]["amount_usd"], 29.0)
+        self.assertEqual(orders[0]["fee_usd"], 1.5)
+        self.assertEqual(orders[0]["source"], "creem")
+
+        ledger = {"transactions": []}
+        self.assertEqual(daily_ops.ingest_transactions(ledger, orders), 1)
+        self.assertEqual(daily_ops.ingest_transactions(ledger, orders), 0)
 
     def test_format_report_contains_key_sections(self):
         ledger = {"project": "ScrubSheet"}

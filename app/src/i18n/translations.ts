@@ -176,7 +176,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     alreadyPurchased: 'Have a license key? Activate here',
     checkoutUnconfiguredTitle: 'Checkout not connected yet',
     checkoutUnconfiguredDesc:
-      'Deployment is running without a live VITE_CHECKOUT_URL. Connect Lemon Squeezy or Gumroad in repository secrets to accept real payments immediately.',
+      'Deployment is running without a live VITE_CHECKOUT_URL. Connect Creem, Lemon Squeezy, or Gumroad in repository secrets to accept real payments immediately.',
     freeFeatures: [
       '100% browser-side, zero uploads',
       'Up to 500 rows per file',
@@ -216,7 +216,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       },
     ],
     modalTitle: 'Activate ScrubSheet Pro',
-    modalDesc: 'Enter the license key from your Lemon Squeezy or Gumroad receipt.',
+    modalDesc: 'Enter the license key from your Creem, Lemon Squeezy, or Gumroad receipt.',
     modalPlaceholder: 'XXXX-XXXX-XXXX-XXXX',
     modalActivate: 'Activate',
     modalDeactivate: 'Deactivate License',
@@ -305,7 +305,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     alreadyPurchased: '已有激活码？点此激活',
     checkoutUnconfiguredTitle: '收款链接尚未配置',
     checkoutUnconfiguredDesc:
-      '当前构建未注入 VITE_CHECKOUT_URL。连接 Lemon Squeezy 或 Gumroad 并在 GitHub Secrets 中配置后即可自动收款。',
+      '当前构建未注入 VITE_CHECKOUT_URL。连接 Creem、Lemon Squeezy 或 Gumroad 并在 GitHub Secrets 中配置后即可自动收款。',
     freeFeatures: [
       '100% 浏览器本地运行，零数据上传',
       '单文件最高处理 500 行',
@@ -345,7 +345,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       },
     ],
     modalTitle: '激活 ScrubSheet Pro',
-    modalDesc: '请输入你在 Lemon Squeezy 或 Gumroad 订单邮件中收到的激活码。',
+    modalDesc: '请输入你在 Creem、Lemon Squeezy 或 Gumroad 订单邮件中收到的激活码。',
     modalPlaceholder: 'XXXX-XXXX-XXXX-XXXX',
     modalActivate: '立即激活',
     modalDeactivate: '注销本地授权',

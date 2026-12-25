@@ -1,4 +1,4 @@
-export type PaymentProvider = 'lemonsqueezy' | 'gumroad' | 'unconfigured';
+export type PaymentProvider = 'creem' | 'lemonsqueezy' | 'gumroad' | 'unconfigured';
 
 export const FREE_ROW_LIMIT = 500;
 
@@ -10,12 +10,15 @@ export const PRICING = {
 
 const rawProvider = (import.meta.env.VITE_PAYMENT_PROVIDER ?? '').trim().toLowerCase();
 export const PAYMENT_PROVIDER: PaymentProvider =
-  rawProvider === 'lemonsqueezy' || rawProvider === 'gumroad' ? rawProvider : 'unconfigured';
+  rawProvider === 'creem' || rawProvider === 'lemonsqueezy' || rawProvider === 'gumroad'
+    ? rawProvider
+    : 'unconfigured';
 
 export const CHECKOUT_URL = (import.meta.env.VITE_CHECKOUT_URL ?? '').trim();
 export const CN_CHECKOUT_URL = (import.meta.env.VITE_CN_CHECKOUT_URL ?? '').trim();
 export const LEMON_STORE_ID = (import.meta.env.VITE_LEMON_STORE_ID ?? '').trim();
 export const GUMROAD_PRODUCT_ID = (import.meta.env.VITE_GUMROAD_PRODUCT_ID ?? '').trim();
+export const LICENSE_PROXY_URL = (import.meta.env.VITE_LICENSE_PROXY_URL ?? '').trim().replace(/\/+$/, '');
 export const ANALYTICS_DOMAIN = (import.meta.env.VITE_ANALYTICS_DOMAIN ?? '').trim();
 export const SUPPORT_EMAIL = (import.meta.env.VITE_SUPPORT_EMAIL ?? '').trim();
 
@@ -28,5 +31,6 @@ export const isCnCheckoutConfigured = Boolean(
 );
 
 export const isLicenseApiConfigured =
+  (PAYMENT_PROVIDER === 'creem' && Boolean(LICENSE_PROXY_URL)) ||
   PAYMENT_PROVIDER === 'lemonsqueezy' ||
   (PAYMENT_PROVIDER === 'gumroad' && Boolean(GUMROAD_PRODUCT_ID));

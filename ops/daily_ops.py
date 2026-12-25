@@ -80,6 +80,48 @@ def check_url(url: str, timeout: int = 10) -> dict[str, Any]:
         }
 
 
+def fetch_creem_transactions(api_key: str) -> list[dict[str, Any]]:
+    base_url = "https://test-api.creem.io/v1" if api_key.startswith("creem_test_") else "https://api.creem.io/v1"
+    url = f"{base_url}/transactions/search?page_number=1&page_size=50"
+    req = urllib.request.Request(
+        url,
+        headers={
+            "Accept": "application/json",
+            "x-api-key": api_key,
+        },
+    )
+    with urllib.request.urlopen(req, timeout=15) as resp:
+        payload = json.loads(resp.read().decode("utf-8"))
+    orders: list[dict[str, Any]] = []
+    for item in payload.get("items", []):
+        if item.get("status") != "paid":
+            continue
+        amount_cents = float(item.get("amount_paid") or item.get("amount") or 0)
+        fee_cents = float(item.get("fee") or item.get("platform_fee") or 0)
+        raw_created = item.get("created_at")
+        if isinstance(raw_created, (int, float)):
+            date_str = dt.datetime.fromtimestamp(raw_created / 1000 if raw_created > 1e11 else raw_created, tz=dt.timezone.utc).date().isoformat()
+        else:
+            date_str = str(raw_created or "")[:10] or dt.date.today().isoformat()
+        product_name = (
+            item.get("product", {}).get("name")
+            if isinstance(item.get("product"), dict)
+            else item.get("product_name")
+        ) or "ScrubSheet Pro"
+        orders.append(
+            {
+                "id": f"creem-{item.get('id')}",
+                "date": date_str,
+                "type": "revenue",
+                "amount_usd": round(amount_cents / 100.0, 2),
+                "fee_usd": round(fee_cents / 100.0, 2),
+                "source": "creem",
+                "description": product_name,
+            }
+        )
+    return orders
+
+
 def fetch_lemonsqueezy_orders(api_key: str, store_id: str = "") -> list[dict[str, Any]]:
     url = "https://api.lemonsqueezy.com/v1/orders?page[size]=50"
     if store_id:
@@ -291,9 +333,16 @@ def run_ops(args: argparse.Namespace) -> int:
 
     new_orders_synced = 0
     if not args.dry_run:
+        creem_key = os.environ.get("CREEM_API_KEY", "").strip()
         ls_key = os.environ.get("LEMONSQUEEZY_API_KEY", "").strip()
         ls_store = os.environ.get("LEMONSQUEEZY_STORE_ID", "").strip()
         gr_token = os.environ.get("GUMROAD_ACCESS_TOKEN", "").strip()
+        if creem_key:
+            try:
+                creem_orders = fetch_creem_transactions(creem_key)
+                new_orders_synced += ingest_transactions(ledger, creem_orders)
+            except Exception as exc:
+                print(f"[warn] Creem sync failed: {exc}", file=sys.stderr)
         if ls_key:
             try:
                 orders = fetch_lemonsqueezy_orders(ls_key, ls_store)
