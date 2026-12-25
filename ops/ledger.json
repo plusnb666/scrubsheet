@@ -2,13 +2,24 @@
   "project": "ScrubSheet",
   "currency": "USD",
   "started_at": "2026-12-25",
-  "monthly_budget_cap_usd": 0.0,
-  "initial_capital_usd": 0.0,
+  "monthly_budget_cap_usd": 1.0,
+  "initial_capital_usd": 0.69,
   "validation_gate": {
     "target_window_days": 30,
     "min_unique_visitors": 500,
     "min_paid_orders": 5,
     "kill_if_zero_sales_after_days": 30
   },
-  "transactions": []
+  "transactions": [
+    {
+      "id": "exp-domain-scrubsheet-bond-2026",
+      "date": "2026-12-25",
+      "type": "expense",
+      "amount_usd": 0.69,
+      "amount_cny": 5.0,
+      "fee_usd": 0.0,
+      "source": "domain_registrar",
+      "description": "Custom domain registration: scrubsheet.bond (1 year, ¥5)"
+    }
+  ]
 }
