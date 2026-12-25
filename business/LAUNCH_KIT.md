@@ -1,5 +1,6 @@
 # ScrubSheet — Organic Launch Kit (Zero Ad Spend)
 
+Live URL: **https://scrubsheet.bond**
 All posts below follow community norms: transparent, value-first, zero fake reviews, zero spam.
 
 ---
@@ -19,7 +20,7 @@ All posts below follow community norms: transparent, value-first, zero fake revi
 >
 > Free for up to 500 rows with partial mask/redact exports; one-time $29 Pro license unlocks unlimited rows, Vault Map `.json` export, and custom regex rules.
 >
-> Live: `[YOUR_SITE_URL]`
+> Live: https://scrubsheet.bond
 > Happy to hear feedback on false positives or rule types you'd want added.
 
 ---
@@ -36,7 +37,7 @@ All posts below follow community norms: transparent, value-first, zero fake revi
 > 3. Copy the clean output to ChatGPT/Claude
 > 4. Paste the AI response into Tab 2 to restore the original values locally
 >
-> There's a free tier (500 rows) with no signup required, plus 3 built-in synthetic sample datasets so you can test it immediately: `[YOUR_SITE_URL]`
+> There's a free tier (500 rows) with no signup required, plus 3 built-in synthetic sample datasets so you can test it immediately: https://scrubsheet.bond
 
 ---
 
@@ -52,12 +53,39 @@ All posts below follow community norms: transparent, value-first, zero fake revi
 > - **减少误报**：银行卡内置 Luhn 校验，中国 18 位身份证内置国标 MOD 11-2 校验位与生日验证
 > - **开箱即用**：内置 3 份模拟数据集（SaaS 账单、API 日志、中英文人事表）
 >
-> 地址：`[YOUR_SITE_URL]`
+> 地址：https://scrubsheet.bond
 > 免费版支持 500 行内全部内置规则与掩码/隐去导出；Pro 买断解锁不限行数、导出映射字典与自定义正则。欢迎提规则建议！
 
 ---
 
 ## 4. X / Twitter Launch Thread
-1. Stop pasting raw customer CSVs and `sk-` keys into ChatGPT. I built **ScrubSheet** — a 100% browser-side PII & secret scrubber with reversible tokens. Zero backend. Zero uploads. `[YOUR_SITE_URL]`
+1. Stop pasting raw customer CSVs and `sk-` keys into ChatGPT. I built **ScrubSheet** — a 100% browser-side PII & secret scrubber with reversible tokens. Zero backend. Zero uploads. https://scrubsheet.bond
 2. Naive redaction breaks AI analysis (`[REDACTED]` hides repeat customers). Deterministic tokens (`<<EMAIL_001>>`) keep joins & cohort math accurate — then restore locally in Tab 2.
 3. Built-in Luhn card checks + API key detection (OpenAI, GitHub, AWS, Stripe, JWT, Bearer) + RFC-4180 CSV/JSON hygiene. Open DevTools → Network to verify 0 KB leaves your tab.
+
+---
+
+## 5. Product Hunt
+- **Name:** `ScrubSheet`
+- **Tagline:** `Scrub PII & API keys in your browser before pasting into AI`
+- **Description:** `100% client-side CSV, JSON, and debug log anonymizer with deterministic reversible tokens. Zero backend, zero uploads — verify 0 KB leaves your browser in DevTools. Free up to 500 rows; $29 lifetime Pro for unlimited local rows, Vault Map exports, and custom regex.`
+- **Maker Comment:**
+  > Hey Product Hunt! I built ScrubSheet to solve a daily headache: wanting to analyze customer CSVs and production logs with ChatGPT/Claude without risking real emails, phones, credit cards, or leaked API keys.
+  >
+  > Everything runs locally in browser memory — no accounts, no cloud storage, no servers touching your files. Unique values map consistently to tokens like `<<EMAIL_001>>`, so AI keeps grouping & cohort math accurate, and Tab 2 restores the AI's response back to real values locally.
+  >
+  > Try the 3 built-in synthetic sample datasets at https://scrubsheet.bond — I'd love your feedback on new detection rules or formats!
+
+---
+
+## 6. 即刻 / 小红书（中文简短种草版）
+**标题：** `给 AI 丢表格/日志前，我做了个数据不出浏览器的脱敏小工具`
+
+**正文：**
+> 每次把客户 Excel/CSV 或报错日志发给 ChatGPT / DeepSeek / Claude，总担心把手机号、邮箱、银行卡或 API Key 泄露出去了。
+>
+> 做了个纯本地浏览器工具 **ScrubSheet**（https://scrubsheet.bond）：
+> - 打开 F12 网络面板就能验证：**0 KB 上传，数据完全不出浏览器**
+> - 支持 **可逆令牌**：把邮箱/卡号替换成 `<<EMAIL_001>>`，让 AI 正常做分析统计，分析完再贴回来一键还原
+> - 内置 **7 大规则**（邮箱 / 手机号 / Luhn 校验银行卡 / 18 位身份证国标校验 / IP / 各类 API 密钥），还支持去重、删空行、隐藏指定列
+> - 免费版免登录直接用（500 行内），内置 3 份模拟数据可一键体验。
