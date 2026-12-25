@@ -348,7 +348,7 @@ export default function App() {
         <UseCasesSeo locale={locale} t={t} />
       </main>
 
-      <Footer t={t} />
+      <Footer locale={locale} t={t} />
 
       <LicenseModal
         t={t}
