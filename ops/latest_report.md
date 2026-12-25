@@ -9,8 +9,8 @@
 - **Gross Margin**: 0.0%
 
 ## System Health
-- **Live Site**: OK (HTTP 200, 595.7 ms)
-- **Checkout URL**: OK (HTTP 200, 1159.2 ms)
+- **Live Site**: OK (HTTP 200, 344.5 ms)
+- **Checkout URL**: OK (HTTP 200, 751.2 ms)
 
 ## Alerts & Action Triggers
 - None (all configured checks healthy)
