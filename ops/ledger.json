@@ -1,0 +1,14 @@
+{
+  "project": "ScrubSheet",
+  "currency": "USD",
+  "started_at": "2026-12-25",
+  "monthly_budget_cap_usd": 0.0,
+  "initial_capital_usd": 0.0,
+  "validation_gate": {
+    "target_window_days": 30,
+    "min_unique_visitors": 500,
+    "min_paid_orders": 5,
+    "kill_if_zero_sales_after_days": 30
+  },
+  "transactions": []
+}

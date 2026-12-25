@@ -1,0 +1,32 @@
+export type PaymentProvider = 'lemonsqueezy' | 'gumroad' | 'unconfigured';
+
+export const FREE_ROW_LIMIT = 500;
+
+export const PRICING = {
+  proLifetimeUsd: 29,
+  proRegularUsd: 49,
+  proLifetimeCny: 99,
+} as const;
+
+const rawProvider = (import.meta.env.VITE_PAYMENT_PROVIDER ?? '').trim().toLowerCase();
+export const PAYMENT_PROVIDER: PaymentProvider =
+  rawProvider === 'lemonsqueezy' || rawProvider === 'gumroad' ? rawProvider : 'unconfigured';
+
+export const CHECKOUT_URL = (import.meta.env.VITE_CHECKOUT_URL ?? '').trim();
+export const CN_CHECKOUT_URL = (import.meta.env.VITE_CN_CHECKOUT_URL ?? '').trim();
+export const LEMON_STORE_ID = (import.meta.env.VITE_LEMON_STORE_ID ?? '').trim();
+export const GUMROAD_PRODUCT_ID = (import.meta.env.VITE_GUMROAD_PRODUCT_ID ?? '').trim();
+export const ANALYTICS_DOMAIN = (import.meta.env.VITE_ANALYTICS_DOMAIN ?? '').trim();
+export const SUPPORT_EMAIL = (import.meta.env.VITE_SUPPORT_EMAIL ?? '').trim();
+
+export const isCheckoutConfigured = Boolean(
+  CHECKOUT_URL && (CHECKOUT_URL.startsWith('https://') || CHECKOUT_URL.startsWith('http://'))
+);
+
+export const isCnCheckoutConfigured = Boolean(
+  CN_CHECKOUT_URL && (CN_CHECKOUT_URL.startsWith('https://') || CN_CHECKOUT_URL.startsWith('http://'))
+);
+
+export const isLicenseApiConfigured =
+  PAYMENT_PROVIDER === 'lemonsqueezy' ||
+  (PAYMENT_PROVIDER === 'gumroad' && Boolean(GUMROAD_PRODUCT_ID));
