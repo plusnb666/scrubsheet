@@ -10,6 +10,7 @@ interface UseCasesSeoProps {
 const USE_CASES = [
   {
     icon: FileSpreadsheet,
+    href: './guides/anonymize-csv-for-chatgpt.html',
     titleEn: 'Anonymize CSV for ChatGPT',
     titleZh: '安全上传 CSV 给 ChatGPT 分析',
     descEn:
@@ -19,6 +20,7 @@ const USE_CASES = [
   },
   {
     icon: Terminal,
+    href: './guides/remove-api-keys-from-logs.html',
     titleEn: 'Remove API Keys from Debug Logs',
     titleZh: '一键清理日志中的 API 密钥',
     descEn:
@@ -28,6 +30,7 @@ const USE_CASES = [
   },
   {
     icon: Users,
+    href: './guides/china-id-phone-local-scrubber.html',
     titleEn: 'GDPR-Safe Client-Side Exports',
     titleZh: '符合 GDPR 的本地表格脱敏',
     descEn:
@@ -64,6 +67,12 @@ export function UseCasesSeo({ locale, t }: UseCasesSeoProps) {
                 <p className="mt-2 text-xs leading-relaxed text-slate-600">
                   {locale === 'en' ? item.descEn : item.descZh}
                 </p>
+                <a
+                  href={item.href}
+                  className="mt-3 inline-block text-xs font-semibold text-emerald-700 hover:text-emerald-800 hover:underline"
+                >
+                  {locale === 'en' ? 'Read guide →' : '查看指南 →'}
+                </a>
               </article>
             );
           })}

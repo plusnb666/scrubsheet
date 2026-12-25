@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Remove API Keys, JWTs & Secrets From Debug Logs Locally — ScrubSheet</title>
+    <meta
+      name="description"
+      content="Automatically detect and mask OpenAI (sk-), GitHub (ghp_), AWS (AKIA), Stripe, Slack tokens, JWTs, and Bearer headers inside your browser before sharing stack traces or pasting into AI assistants."
+    />
+    <link rel="canonical" href="https://scrubsheet.bond/guides/remove-api-keys-from-logs.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://scrubsheet.bond/guides/remove-api-keys-from-logs.html" />
+    <meta property="og:title" content="Remove API Keys & Secrets From Logs 100% Locally" />
+    <meta property="og:image" content="https://scrubsheet.bond/og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <style>
+      body { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; background: #f8fafc; color: #0f172a; line-height: 1.65; }
+      header { background: #fff; border-bottom: 1px solid #e2e8f0; padding: 14px 20px; }
+      .wrap { max-width: 780px; margin: 0 auto; }
+      .brand { font-weight: 700; color: #0f172a; text-decoration: none; font-size: 16px; }
+      .badge { font-family: ui-monospace, monospace; font-size: 11px; color: #065f46; background: #ecfdf5; border: 1px solid #a7f3d0; padding: 3px 9px; border-radius: 999px; float: right; }
+      main { padding: 48px 20px 64px; }
+      h1 { font-size: 32px; line-height: 1.25; margin: 0 0 16px; letter-spacing: -0.02em; }
+      h2 { font-size: 20px; margin: 32px 0 10px; }
+      p, li { color: #334155; font-size: 15px; }
+      pre { background: #0f172a; color: #e2e8f0; padding: 16px; border-radius: 10px; overflow-x: auto; font-size: 13px; }
+      code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      .mask { color: #fbbf24; }
+      .cta { margin: 36px 0 0; background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 24px; }
+      .btn { display: inline-block; background: #0f172a; color: #fff; text-decoration: none; padding: 11px 20px; border-radius: 10px; font-weight: 600; font-size: 14px; margin-top: 10px; }
+      footer { border-top: 1px solid #e2e8f0; background: #fff; padding: 20px; font-size: 13px; color: #64748b; text-align: center; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <a class="brand" href="https://scrubsheet.bond/">ScrubSheet</a>
+        <span class="badge">0 KB UPLOADED · LOCAL ONLY</span>
+      </div>
+    </header>
+    <main class="wrap">
+      <h1>Remove API Keys & Secrets From Debug Logs Locally</h1>
+      <p>
+        Accidentally pasting an active OpenAI, AWS, GitHub, or Stripe secret into Slack, a GitHub Issue, or an AI coding chat can lead to leaked credentials and surprise billing within minutes.
+      </p>
+
+      <h2>Secrets Caught Automatically (Zero Upload)</h2>
+      <ul>
+        <li><strong>OpenAI / Anthropic keys:</strong> <code>sk-proj-...</code>, <code>sk-ant-...</code></li>
+        <li><strong>GitHub tokens:</strong> <code>ghp_...</code>, <code>gho_...</code>, <code>github_pat_...</code></li>
+        <li><strong>AWS Access Keys:</strong> <code>AKIA[0-9A-Z]{16}</code></li>
+        <li><strong>Stripe keys:</strong> <code>sk_live_...</code>, <code>pk_live_...</code>, <code>rk_live_...</code></li>
+        <li><strong>Slack tokens:</strong> <code>xoxb-...</code>, <code>xoxp-...</code></li>
+        <li><strong>JWTs & Bearer headers:</strong> <code>eyJ...</code> and <code>Authorization: Bearer ...</code></li>
+        <li><strong>Infrastructure metadata:</strong> Valid IPv4 addresses and developer emails</li>
+      </ul>
+
+      <pre><code># Raw log line
+INFO calling llm key=sk-proj-DEMO9f8a7b6c5d4e3f2a1b0c9d8e7f6a ip=203.0.113.42
+
+# After ScrubSheet "Dev Logs / Secrets" preset
+INFO calling llm key=<span class="mask">sk-pr****7f6a</span> ip=<span class="mask">203.0.*.*</span></code></pre>
+
+      <h2>Why Run Secret Scrubbing Client-Side?</h2>
+      <p>
+        Uploading a log file containing leaked secrets to an unknown "online secret cleaner" defeats the entire purpose. ScrubSheet runs strictly inside your local browser tab — disconnect your Wi-Fi or inspect DevTools → Network to prove zero bytes are uploaded.
+      </p>
+
+      <div class="cta">
+        <h2 style="margin-top:0">Clean Logs Instantly in Your Browser</h2>
+        <p style="margin-bottom:8px">Click the built-in <strong>API &amp; Debug Logs</strong> sample dataset to test secret detection in 1 second — completely free up to 500 lines.</p>
+        <a class="btn" href="https://scrubsheet.bond/#workbench">Open Log Secret Scrubber →</a>
+      </div>
+    </main>
+    <footer>ScrubSheet · 100% client-side privacy utility · <a href="https://scrubsheet.bond/" style="color:#0f172a">scrubsheet.bond</a></footer>
+  </body>
+</html>

@@ -1,0 +1,69 @@
+{
+  "site_url": "https://scrubsheet.bond",
+  "host": "scrubsheet.bond",
+  "indexnow_key": "9f4c2a8b1e7d4035a6c8e2f109b4d7a3",
+  "sitemap_urls": [
+    "https://scrubsheet.bond/",
+    "https://scrubsheet.bond/guides/anonymize-csv-for-chatgpt.html",
+    "https://scrubsheet.bond/guides/remove-api-keys-from-logs.html",
+    "https://scrubsheet.bond/guides/china-id-phone-local-scrubber.html"
+  ],
+  "articles": [
+    {
+      "id": "art-reversible-llm-tokens",
+      "title": "Why Naive [REDACTED] Breaks AI Analysis (and How Reversible Tokens Fix It)",
+      "tags": ["privacy", "ai", "webdev", "security"],
+      "canonical_url": "https://scrubsheet.bond/guides/anonymize-csv-for-chatgpt.html",
+      "body_markdown": "When people want to analyze a customer CSV with ChatGPT or Claude, the usual instinct is to find-and-replace sensitive fields with `[REDACTED]`.\n\nThat protects privacy, **but it destroys relational structure**. If every customer email becomes `[REDACTED_EMAIL]`, the LLM can no longer:\n- count unique active buyers,\n- group duplicate support tickets, or\n- detect repeat purchases across months.\n\n### The Better Pattern: Deterministic Reversible Tokens\n\nInstead of erasing identity relationships, map each unique PII value to a consistent placeholder inside your browser tab:\n\n```text\n# Raw CSV (unsafe to paste)\nCUS-1001, alice@acme.com, 4242 4242 4242 4242\nCUS-1001, alice@acme.com, 4242 4242 4242 4242\n\n# Scrubbed CSV (safe for LLMs)\nCUS-1001, <<EMAIL_001>>, <<CARD_001>>\nCUS-1001, <<EMAIL_001>>, <<CARD_001>>\n```\n\nBecause every occurrence of `alice@acme.com` becomes `<<EMAIL_001>>`, cohort math and joins stay 100% accurate. When the AI finishes summarizing, you paste the output back into a local re-hydration step to restore real values in memory.\n\n### Zero-Backend Guarantees\n\nNever upload sensitive customer files to an unknown \"cloud anonymizer.\" You can try this workflow 100% client-side at [ScrubSheet](https://scrubsheet.bond/guides/anonymize-csv-for-chatgpt.html) — open DevTools → Network while scrubbing to verify 0 KB leaves your device.",
+      "published_channels": {}
+    },
+    {
+      "id": "art-luhn-china-id-false-positives",
+      "title": "Stopping False Positives in PII Scrubbers with Luhn & ISO 7064 Checksums",
+      "tags": ["typescript", "regex", "security", "privacy"],
+      "canonical_url": "https://scrubsheet.bond/guides/china-id-phone-local-scrubber.html",
+      "body_markdown": "If you write a naive regex like `\\d{16,18}` to redact credit cards or government IDs from CSV exports, it immediately breaks real datasets by nuking order IDs, Unix timestamps, and tracking numbers.\n\nWhen building [ScrubSheet](https://scrubsheet.bond), a browser-only PII & secret scrubber, adding mathematical checksum validators eliminated almost all false positives:\n\n1. **Credit Cards (`Luhn Check`)**: Require 13–19 digits, reject repeated-digit sequences (`1111...`), and verify the Luhn mod-10 checksum before replacing.\n2. **China 18-digit Resident ID (`ISO 7064 MOD 11-2`)**: Validate both the embedded `YYYYMMDD` birthdate and the weighted mod-11 check character (`1 0 X 9 8 7 6 5 4 3 2`).\n3. **IPv4 Addresses**: Verify each octet is `0–255` with no leading zeros.\n\nEven better: run all of this inside pure TypeScript in the browser tab so zero customer data ever hits a server.\n\nFull bilingual guide & live demo: [https://scrubsheet.bond/guides/china-id-phone-local-scrubber.html](https://scrubsheet.bond/guides/china-id-phone-local-scrubber.html)",
+      "published_channels": {}
+    },
+    {
+      "id": "art-scrub-api-keys-from-logs",
+      "title": "How to Strip OpenAI, GitHub, AWS & Stripe Keys From Debug Logs Locally",
+      "tags": ["devops", "security", "llm", "productivity"],
+      "canonical_url": "https://scrubsheet.bond/guides/remove-api-keys-from-logs.html",
+      "body_markdown": "Before pasting a stack trace into Slack, a GitHub Issue, or an AI coding assistant, check for high-entropy secrets.\n\nThe most common accidental leaks in server logs are:\n- OpenAI / Anthropic keys (`sk-proj-...`, `sk-ant-...`)\n- GitHub tokens (`ghp_...`, `github_pat_...`)\n- AWS Access Keys (`AKIA[0-9A-Z]{16}`)\n- Stripe keys (`sk_live_...`, `rk_live_...`)\n- Slack tokens (`xoxb-...`)\n- JWTs (`eyJ...`) and `Authorization: Bearer ...` headers\n\nI built a static browser utility ([ScrubSheet](https://scrubsheet.bond/guides/remove-api-keys-from-logs.html)) that catches all of these — plus IPv4s and emails — completely offline inside your browser memory, with zero server uploads.\n\nFree up to 500 lines with a built-in synthetic API log sample you can test in one click.",
+      "published_channels": {}
+    }
+  ],
+  "social_posts": [
+    {
+      "id": "soc-001-launch",
+      "text": "Stop pasting raw customer CSVs and sk- API keys into ChatGPT. ScrubSheet scrubs PII & secrets 100% locally inside your browser with reversible tokens. Verify 0 KB leaves your tab in DevTools. Try free: https://scrubsheet.bond",
+      "url": "https://scrubsheet.bond",
+      "published_channels": {}
+    },
+    {
+      "id": "soc-002-reversible",
+      "text": "Why reversible tokens beat [REDACTED] for AI data analysis: <<EMAIL_001>> keeps repeat-buyer & cohort math accurate in ChatGPT/Claude, then Tab 2 restores real values locally. Guide: https://scrubsheet.bond/guides/anonymize-csv-for-chatgpt.html",
+      "url": "https://scrubsheet.bond/guides/anonymize-csv-for-chatgpt.html",
+      "published_channels": {}
+    },
+    {
+      "id": "soc-003-secrets",
+      "text": "Sharing a production stack trace in Slack or an AI chat? Strip OpenAI sk-, GitHub ghp_, AWS AKIA, Stripe, Slack, JWT & Bearer tokens 100% in browser memory first: https://scrubsheet.bond/guides/remove-api-keys-from-logs.html",
+      "url": "https://scrubsheet.bond/guides/remove-api-keys-from-logs.html",
+      "published_channels": {}
+    },
+    {
+      "id": "soc-004-checksums",
+      "text": "Naive regex breaks order IDs. ScrubSheet validates credit cards with Luhn checksums and 18-digit CN IDs with ISO 7064 MOD 11-2 before scrubbing — zero false positives, zero server uploads: https://scrubsheet.bond",
+      "url": "https://scrubsheet.bond",
+      "published_channels": {}
+    },
+    {
+      "id": "soc-005-bilingual",
+      "text": "Built a zero-backend bilingual (EN/中文) CSV & log anonymizer. 500 rows free forever, $29 one-time Pro for unlimited local rows + Vault Map export + custom regex. Live demo: https://scrubsheet.bond",
+      "url": "https://scrubsheet.bond",
+      "published_channels": {}
+    }
+  ]
+}

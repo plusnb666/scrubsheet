@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>How to Anonymize CSV Files for ChatGPT Locally (Reversible Tokens) — ScrubSheet</title>
+    <meta
+      name="description"
+      content="Learn how to scrub emails, phones, credit cards, and SSNs from CSV spreadsheets directly inside your browser before pasting into ChatGPT or Claude — with deterministic reversible tokens."
+    />
+    <link rel="canonical" href="https://scrubsheet.bond/guides/anonymize-csv-for-chatgpt.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://scrubsheet.bond/guides/anonymize-csv-for-chatgpt.html" />
+    <meta property="og:title" content="How to Anonymize CSV Files for ChatGPT Without Uploading PII" />
+    <meta property="og:image" content="https://scrubsheet.bond/og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "HowTo",
+        "name": "How to Anonymize a CSV for ChatGPT Locally",
+        "step": [
+          { "@type": "HowToStep", "name": "Load CSV locally", "text": "Drop your CSV, TSV, or JSON file into ScrubSheet. All parsing happens in browser memory." },
+          { "@type": "HowToStep", "name": "Choose Reversible Tokens mode", "text": "Replace unique emails, phones, and cards with deterministic tokens like <<EMAIL_001>> to preserve joins and repeat-buyer math." },
+          { "@type": "HowToStep", "name": "Analyze safely with AI", "text": "Paste or upload the scrubbed file into ChatGPT, Claude, or Gemini." },
+          { "@type": "HowToStep", "name": "Restore real values locally", "text": "Paste the AI response into Tab 2 of ScrubSheet to re-hydrate tokens back to real values without leaving your device." }
+        ]
+      }
+    </script>
+    <style>
+      body { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; background: #f8fafc; color: #0f172a; line-height: 1.65; }
+      header { background: #fff; border-bottom: 1px solid #e2e8f0; padding: 14px 20px; }
+      .wrap { max-width: 780px; margin: 0 auto; }
+      .brand { font-weight: 700; color: #0f172a; text-decoration: none; font-size: 16px; }
+      .badge { font-family: ui-monospace, monospace; font-size: 11px; color: #065f46; background: #ecfdf5; border: 1px solid #a7f3d0; padding: 3px 9px; border-radius: 999px; float: right; }
+      main { padding: 48px 20px 64px; }
+      h1 { font-size: 32px; line-height: 1.25; margin: 0 0 16px; letter-spacing: -0.02em; }
+      h2 { font-size: 20px; margin: 32px 0 10px; }
+      p, li { color: #334155; font-size: 15px; }
+      pre { background: #0f172a; color: #e2e8f0; padding: 16px; border-radius: 10px; overflow-x: auto; font-size: 13px; }
+      code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      .token { color: #34d399; }
+      .cta { margin: 36px 0 0; background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 24px; }
+      .btn { display: inline-block; background: #0f172a; color: #fff; text-decoration: none; padding: 11px 20px; border-radius: 10px; font-weight: 600; font-size: 14px; margin-top: 10px; }
+      footer { border-top: 1px solid #e2e8f0; background: #fff; padding: 20px; font-size: 13px; color: #64748b; text-align: center; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <a class="brand" href="https://scrubsheet.bond/">ScrubSheet</a>
+        <span class="badge">0 KB UPLOADED · LOCAL ONLY</span>
+      </div>
+    </header>
+    <main class="wrap">
+      <h1>How to Anonymize CSV Files for ChatGPT Without Uploading PII</h1>
+      <p>
+        Pasting raw customer exports into ChatGPT, Claude, or Gemini saves hours of spreadsheet work — until you realize a single CSV can leak customer emails, phone numbers, credit card numbers, or SSNs to third-party servers.
+      </p>
+
+      <h2>Why Naive Redaction Breaks AI Analysis</h2>
+      <p>
+        If you replace every email address with <code>[REDACTED]</code>, the LLM loses the ability to group repeat buyers, calculate retention cohorts, or identify duplicate support tickets.
+      </p>
+      <p>
+        <strong>Deterministic reversible tokens</strong> solve both problems at once: the same customer email always maps to the exact same placeholder across the entire file.
+      </p>
+
+      <pre><code># Before (unsafe to paste)
+CUS-1001, alice@acme.com, +1 415-555-0142, 4242 4242 4242 4242
+CUS-1001, alice@acme.com, +1 415-555-0142, 4242 4242 4242 4242
+
+# After (safe for ChatGPT / Claude)
+CUS-1001, <span class="token">&lt;&lt;EMAIL_001&gt;&gt;</span>, <span class="token">&lt;&lt;PHONE_001&gt;&gt;</span>, <span class="token">&lt;&lt;CARD_001&gt;&gt;</span>
+CUS-1001, <span class="token">&lt;&lt;EMAIL_001&gt;&gt;</span>, <span class="token">&lt;&lt;PHONE_001&gt;&gt;</span>, <span class="token">&lt;&lt;CARD_001&gt;&gt;</span></code></pre>
+
+      <h2>4-Step Browser-Only Workflow</h2>
+      <ol>
+        <li>Open <strong>ScrubSheet</strong> and drop your CSV, TSV, or JSON file (everything runs in browser memory — verify 0 KB leaves your device via DevTools → Network).</li>
+        <li>Keep <strong>Reversible Tokens</strong> mode selected. Credit cards are validated via the <strong>Luhn checksum</strong> so normal order IDs aren't accidentally scrubbed.</li>
+        <li>Copy or download the scrubbed CSV and ask ChatGPT/Claude to analyze it.</li>
+        <li>Paste the AI's response into <strong>Tab 2 (Restore AI Output)</strong> to map <code>&lt;&lt;EMAIL_001&gt;&gt;</code> back to real customer details locally.</li>
+      </ol>
+
+      <div class="cta">
+        <h2 style="margin-top:0">Try ScrubSheet Free (No Signup Required)</h2>
+        <p style="margin-bottom:8px">Free up to 500 rows with 3 synthetic sample datasets built in. One-time $29 Pro license unlocks unlimited local rows, Vault Map exports, and custom regex rules.</p>
+        <a class="btn" href="https://scrubsheet.bond/#workbench">Open Local CSV Scrubber →</a>
+      </div>
+    </main>
+    <footer>ScrubSheet · 100% client-side privacy utility · <a href="https://scrubsheet.bond/" style="color:#0f172a">scrubsheet.bond</a></footer>
+  </body>
+</html>

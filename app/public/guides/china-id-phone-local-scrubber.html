@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>浏览器纯本地表格脱敏工具：身份证国标校验与手机号一键替换 — ScrubSheet</title>
+    <meta
+      name="description"
+      content="在把 Excel/CSV 或日志贴给 ChatGPT、Claude、DeepSeek 之前，直接在浏览器本地脱敏 18 位中国身份证（国标 MOD 11-2 校验）、手机号、邮箱、银行卡和 API Key，数据 0 KB 上传。"
+    />
+    <link rel="canonical" href="https://scrubsheet.bond/guides/china-id-phone-local-scrubber.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://scrubsheet.bond/guides/china-id-phone-local-scrubber.html" />
+    <meta property="og:title" content="纯本地 CSV/日志脱敏：身份证国标校验与手机号替换（不出浏览器）" />
+    <meta property="og:image" content="https://scrubsheet.bond/og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <style>
+      body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; margin: 0; background: #f8fafc; color: #0f172a; line-height: 1.7; }
+      header { background: #fff; border-bottom: 1px solid #e2e8f0; padding: 14px 20px; }
+      .wrap { max-width: 780px; margin: 0 auto; }
+      .brand { font-weight: 700; color: #0f172a; text-decoration: none; font-size: 16px; }
+      .badge { font-family: ui-monospace, monospace; font-size: 11px; color: #065f46; background: #ecfdf5; border: 1px solid #a7f3d0; padding: 3px 9px; border-radius: 999px; float: right; }
+      main { padding: 48px 20px 64px; }
+      h1 { font-size: 30px; line-height: 1.3; margin: 0 0 16px; }
+      h2 { font-size: 20px; margin: 32px 0 10px; }
+      p, li { color: #334155; font-size: 15px; }
+      pre { background: #0f172a; color: #e2e8f0; padding: 16px; border-radius: 10px; overflow-x: auto; font-size: 13px; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; }
+      .token { color: #34d399; }
+      .cta { margin: 36px 0 0; background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 24px; }
+      .btn { display: inline-block; background: #0f172a; color: #fff; text-decoration: none; padding: 11px 20px; border-radius: 10px; font-weight: 600; font-size: 14px; margin-top: 10px; }
+      footer { border-top: 1px solid #e2e8f0; background: #fff; padding: 20px; font-size: 13px; color: #64748b; text-align: center; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <a class="brand" href="https://scrubsheet.bond/">ScrubSheet</a>
+        <span class="badge">0 KB 上传 · 纯本地运行</span>
+      </div>
+    </header>
+    <main class="wrap">
+      <h1>浏览器纯本地表格脱敏：身份证、手机号与 API 密钥一键替换</h1>
+      <p>
+        无论是人事薪资表、客户名单还是线上报错日志，直接丢给 ChatGPT、Claude 或 DeepSeek 都有隐私合规风险；但把文件上传到陌生的“在线脱敏网站”同样不安全。
+      </p>
+
+      <h2>为什么普通正则容易误报订单号？</h2>
+      <p>
+        很多简单脚本只匹配连续 16～18 位数字，会把订单号、时间戳全部错删。ScrubSheet 内置两项真实校验算法：
+      </p>
+      <ul>
+        <li><strong>中国 18 位居民身份证</strong>：通过国标 <code>ISO 7064 MOD 11-2</code> 校验位与合法出生日期验证。</li>
+        <li><strong>银行卡号</strong>：通过 <code>Luhn</code> 校验算法验证，大幅减少误报。</li>
+        <li><strong>中国大陆 11 位手机号</strong>：识别 <code>1[3-9]</code> 号段与 <code>+86</code> 前缀，同时保留国际号码格式识别。</li>
+      </ul>
+
+      <pre><code># 脱敏前（切勿直接上传给 AI）
+E001, 张伟, zhangwei@demo.cn, 13800138000, 11010519491231002X
+
+# 可逆令牌模式（保留复购与关联统计，分析完本地一键还原）
+E001, 张伟, <span class="token">&lt;&lt;EMAIL_001&gt;&gt;</span>, <span class="token">&lt;&lt;PHONE_001&gt;&gt;</span>, <span class="token">&lt;&lt;CN_ID_001&gt;&gt;</span></code></pre>
+
+      <h2>5 秒自证零上传</h2>
+      <p>
+        打开浏览器开发者工具（F12）→ 切换到 <strong>Network（网络）</strong> 面板 → 拖入任意表格执行脱敏，全程没有任何 XHR / fetch 上传请求，数据完全在本地 CPU 内存中完成处理。
+      </p>
+
+      <div class="cta">
+        <h2 style="margin-top:0">免注册直接体验 ScrubSheet</h2>
+        <p style="margin-bottom:8px">免费版支持 500 行内全部 7 大内置规则与掩码/隐去导出，内置中英文人事表格模拟数据一键试用。</p>
+        <a class="btn" href="https://scrubsheet.bond/#workbench">打开本地脱敏工作台 →</a>
+      </div>
+    </main>
+    <footer>ScrubSheet · 零后端纯本地隐私工具 · <a href="https://scrubsheet.bond/" style="color:#0f172a">scrubsheet.bond</a></footer>
+  </body>
+</html>

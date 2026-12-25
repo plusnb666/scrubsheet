@@ -1,0 +1,43 @@
+name: Automated SEO & Marketing Publisher
+
+on:
+  schedule:
+    # Mon & Thu 14:00 UTC = 22:00 UTC+8 / US morning peak
+    - cron: "0 14 * * 1,4"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  auto-marketing:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Run Auto-Publish Unit Tests
+        run: python -m unittest ops/test_auto_publish.py -v
+
+      - name: Run Official-API Auto-Publisher & IndexNow
+        env:
+          DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
+          HASHNODE_API_KEY: ${{ secrets.HASHNODE_API_KEY }}
+          HASHNODE_PUB_ID: ${{ vars.HASHNODE_PUB_ID }}
+          BSKY_HANDLE: ${{ vars.BSKY_HANDLE }}
+          BSKY_APP_PASSWORD: ${{ secrets.BSKY_APP_PASSWORD }}
+        run: |
+          python ops/auto_publish.py --update-queue
+
+      - name: Commit updated content queue
+        run: |
+          git config user.name "scrubsheet-ops-bot"
+          git config user.email "ops-bot@users.noreply.github.com"
+          git add ops/content_queue.json
+          git diff --cached --quiet || git commit -m "chore(marketing): record published posts"
+          git push
