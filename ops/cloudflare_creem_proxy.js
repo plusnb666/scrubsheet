@@ -12,12 +12,17 @@
 
 export default {
   async fetch(request, env) {
-    const allowedOrigin = env.ALLOWED_ORIGIN || 'https://plusnb666.github.io';
+    const allowedOrigins = (
+      env.ALLOWED_ORIGIN || 'https://scrubsheet.bond,https://www.scrubsheet.bond,https://plusnb666.github.io'
+    )
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean);
     const requestOrigin = request.headers.get('Origin') || '';
     const corsOrigin =
-      requestOrigin === allowedOrigin || requestOrigin.startsWith('http://localhost:')
+      allowedOrigins.includes(requestOrigin) || requestOrigin.startsWith('http://localhost:')
         ? requestOrigin
-        : allowedOrigin;
+        : allowedOrigins[0] || 'https://scrubsheet.bond';
 
     const corsHeaders = {
       'Access-Control-Allow-Origin': corsOrigin,
