@@ -9,6 +9,7 @@ import {
   PRICING,
   SUPPORT_EMAIL,
 } from '../config/commerce';
+import { trackEvent } from '../engine/analytics';
 import type { Locale, Translations } from '../i18n/translations';
 
 interface PricingSectionProps {
@@ -27,6 +28,7 @@ export function PricingSection({
   const [copiedCode, setCopiedCode] = useState(false);
 
   const handleCopyCode = async () => {
+    trackEvent('promo-copy', 'Copied FIRST10 code');
     try {
       await navigator.clipboard.writeText(LAUNCH_PROMO.code);
       setCopiedCode(true);
@@ -138,6 +140,7 @@ export function PricingSection({
                     href={CHECKOUT_URL}
                     target="_blank"
                     rel="noreferrer"
+                    onClick={() => trackEvent('checkout-click', 'Clicked Creem Checkout (Pricing)')}
                     className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-slate-900 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800"
                   >
                     <span>

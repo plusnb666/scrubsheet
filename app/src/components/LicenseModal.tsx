@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Check, Copy, ExternalLink, KeyRound, Loader2, X } from 'lucide-react';
 import { CHECKOUT_URL, isCheckoutConfigured, LAUNCH_PROMO, PRICING } from '../config/commerce';
+import { trackEvent } from '../engine/analytics';
 import {
   activateLicenseKey,
   clearStoredLicense,
@@ -31,6 +32,7 @@ export function LicenseModal({
   const [copiedCode, setCopiedCode] = useState(false);
 
   const handleCopyCode = async () => {
+    trackEvent('promo-copy', 'Copied FIRST10 code');
     try {
       await navigator.clipboard.writeText(LAUNCH_PROMO.code);
       setCopiedCode(true);
@@ -159,6 +161,7 @@ export function LicenseModal({
                   href={CHECKOUT_URL}
                   target="_blank"
                   rel="noreferrer"
+                  onClick={() => trackEvent('checkout-click', 'Clicked Creem Checkout (Modal)')}
                   className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-slate-900 py-2.5 text-xs font-semibold text-white transition hover:bg-slate-800"
                 >
                   <span>

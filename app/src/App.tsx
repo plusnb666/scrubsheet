@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState } from 'react';
 import { Check, Copy, FileUp, RotateCcw, ShieldCheck, Sparkles, Trash2 } from 'lucide-react';
 import { isCheckoutConfigured, LAUNCH_PROMO } from './config/commerce';
+import { trackEvent } from './engine/analytics';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { LicenseModal } from './components/LicenseModal';
@@ -66,6 +67,7 @@ export default function App() {
   const [bannerCopied, setBannerCopied] = useState(false);
 
   const handleCopyPromo = async () => {
+    trackEvent('promo-copy', 'Copied FIRST10 code');
     try {
       await navigator.clipboard.writeText(LAUNCH_PROMO.code);
       setBannerCopied(true);
@@ -73,6 +75,11 @@ export default function App() {
     } catch {
       // Ignore clipboard failure cleanly
     }
+  };
+
+  const openUpgradeModal = () => {
+    trackEvent('upgrade-modal-open', 'Opened Pro Modal');
+    setLicenseModalOpen(true);
   };
 
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -146,7 +153,7 @@ export default function App() {
         t={t}
         isPro={isPro}
         onToggleLocale={() => setLocale((prev) => (prev === 'en' ? 'zh' : 'en'))}
-        onOpenLicenseModal={() => setLicenseModalOpen(true)}
+        onOpenLicenseModal={openUpgradeModal}
       />
 
       {!isPro && isCheckoutConfigured && (
@@ -171,7 +178,7 @@ export default function App() {
             </button>
             <button
               type="button"
-              onClick={() => setLicenseModalOpen(true)}
+              onClick={openUpgradeModal}
               className="font-semibold text-emerald-800 underline underline-offset-2 hover:text-emerald-950"
             >
               {locale === 'zh' ? '立即抢购 →' : 'Claim deal →'}
@@ -248,7 +255,7 @@ export default function App() {
                 onToggleCustomRule={handleToggleCustomRule}
                 onDeleteCustomRule={handleDeleteCustomRule}
                 isPro={isPro}
-                onOpenUpgrade={() => setLicenseModalOpen(true)}
+                onOpenUpgrade={openUpgradeModal}
               />
 
               <div className="min-w-0 space-y-5">
@@ -367,7 +374,7 @@ export default function App() {
                       excludedColumns: prev.excludedColumns.filter((c) => c !== col),
                     }))
                   }
-                  onOpenUpgrade={() => setLicenseModalOpen(true)}
+                  onOpenUpgrade={openUpgradeModal}
                   baseFilename={filename}
                 />
               </div>
@@ -377,7 +384,7 @@ export default function App() {
               t={t}
               sessionVault={activeVault}
               isPro={isPro}
-              onOpenUpgrade={() => setLicenseModalOpen(true)}
+              onOpenUpgrade={openUpgradeModal}
               onImportVault={(vault) => setImportedVault(vault)}
             />
           )}
@@ -387,7 +394,7 @@ export default function App() {
           locale={locale}
           t={t}
           isPro={isPro}
-          onOpenLicenseModal={() => setLicenseModalOpen(true)}
+          onOpenLicenseModal={openUpgradeModal}
         />
 
         <UseCasesSeo locale={locale} t={t} />
