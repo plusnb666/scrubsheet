@@ -9,6 +9,13 @@ export const PRICING = {
   proLifetimeCny: 99,
 } as const;
 
+export const LAUNCH_PROMO = {
+  code: 'FIRST10',
+  promoUsd: 9,
+  regularUsd: 29,
+  maxRedemptions: 10,
+} as const;
+
 const rawProvider = (import.meta.env.VITE_PAYMENT_PROVIDER ?? '').trim().toLowerCase();
 export const PAYMENT_PROVIDER: PaymentProvider =
   rawProvider === 'creem' || rawProvider === 'lemonsqueezy' || rawProvider === 'gumroad'

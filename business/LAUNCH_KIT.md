@@ -18,7 +18,7 @@ All posts below follow community norms: transparent, value-first, zero fake revi
 > - Luhn validation for credit cards and ISO 7064 MOD 11-2 checksum for China 18-digit IDs to avoid false positives on order IDs
 > - RFC-4180 CSV/TSV parser + JSON array support + API key detection (OpenAI, GitHub, AWS, Stripe, Slack, JWT, Bearer)
 >
-> Free for up to 500 rows with partial mask/redact exports; one-time $29 Pro license unlocks unlimited rows, Vault Map `.json` export, and custom regex rules.
+> Free for up to 50 rows with partial mask/redact exports; one-time $29 Pro license (first 10 buyers: $9 with code `FIRST10`) unlocks unlimited rows, full token restore, Vault Map `.json` export, and custom regex rules.
 >
 > Live: https://scrubsheet.bond
 > Happy to hear feedback on false positives or rule types you'd want added.
@@ -54,7 +54,7 @@ All posts below follow community norms: transparent, value-first, zero fake revi
 > - **开箱即用**：内置 3 份模拟数据集（SaaS 账单、API 日志、中英文人事表）
 >
 > 地址：https://scrubsheet.bond
-> 免费版支持 500 行内全部内置规则与掩码/隐去导出；Pro 买断解锁不限行数、导出映射字典与自定义正则。欢迎提规则建议！
+> 免费版支持 50 行内全部内置规则与掩码/隐去导出；Pro 买断解锁不限行数、完整可逆还原、导出映射字典与自定义正则（首发前 10 位用折扣码 `FIRST10` 立减 $20，仅 $9）。欢迎提规则建议！
 
 ---
 

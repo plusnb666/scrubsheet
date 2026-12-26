@@ -1,9 +1,11 @@
-import { Check, ExternalLink, KeyRound, Mail } from 'lucide-react';
+import { useState } from 'react';
+import { Check, Copy, ExternalLink, KeyRound, Mail } from 'lucide-react';
 import {
   CHECKOUT_URL,
   CN_CHECKOUT_URL,
   isCheckoutConfigured,
   isCnCheckoutConfigured,
+  LAUNCH_PROMO,
   PRICING,
   SUPPORT_EMAIL,
 } from '../config/commerce';
@@ -22,6 +24,18 @@ export function PricingSection({
   isPro,
   onOpenLicenseModal,
 }: PricingSectionProps) {
+  const [copiedCode, setCopiedCode] = useState(false);
+
+  const handleCopyCode = async () => {
+    try {
+      await navigator.clipboard.writeText(LAUNCH_PROMO.code);
+      setCopiedCode(true);
+      setTimeout(() => setCopiedCode(false), 1800);
+    } catch {
+      // Ignore clipboard failure cleanly
+    }
+  };
+
   return (
     <section id="pricing" className="border-t border-slate-200 bg-white py-16">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
@@ -92,6 +106,28 @@ export function PricingSection({
             </ul>
 
             <div className="mt-8 space-y-2.5">
+              {!isPro && isCheckoutConfigured && (
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs text-emerald-900">
+                  <span>
+                    {locale === 'zh'
+                      ? `首发早鸟（限前 ${LAUNCH_PROMO.maxRedemptions} 名）：用码仅 $${LAUNCH_PROMO.promoUsd}`
+                      : `First ${LAUNCH_PROMO.maxRedemptions} buyers: $${LAUNCH_PROMO.promoUsd} with code`}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={handleCopyCode}
+                    className="inline-flex items-center gap-1 rounded-md border border-emerald-300 bg-white px-2 py-0.5 font-mono text-[11px] font-semibold text-emerald-800 transition hover:bg-emerald-100"
+                  >
+                    {copiedCode ? (
+                      <Check className="h-3 w-3 text-emerald-600" />
+                    ) : (
+                      <Copy className="h-3 w-3" />
+                    )}
+                    <span>{copiedCode ? t.copied : LAUNCH_PROMO.code}</span>
+                  </button>
+                </div>
+              )}
+
               {isPro ? (
                 <div className="w-full rounded-xl border border-emerald-200 bg-emerald-50 py-2.5 text-center text-sm font-semibold text-emerald-800">
                   {t.proActive}
@@ -104,7 +140,11 @@ export function PricingSection({
                     rel="noreferrer"
                     className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-slate-900 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800"
                   >
-                    <span>{t.buyProGlobal}</span>
+                    <span>
+                      {locale === 'zh'
+                        ? `立即购买（用码 ${LAUNCH_PROMO.code} 仅 $${LAUNCH_PROMO.promoUsd}）`
+                        : `${t.buyProGlobal} — $${LAUNCH_PROMO.promoUsd} w/ ${LAUNCH_PROMO.code}`}
+                    </span>
                     <ExternalLink className="h-3.5 w-3.5" />
                   </a>
                   {isCnCheckoutConfigured && (

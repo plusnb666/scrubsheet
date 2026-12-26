@@ -1,5 +1,6 @@
 import { useMemo, useRef, useState } from 'react';
-import { FileUp, RotateCcw, ShieldCheck, Sparkles, Trash2 } from 'lucide-react';
+import { Check, Copy, FileUp, RotateCcw, ShieldCheck, Sparkles, Trash2 } from 'lucide-react';
+import { isCheckoutConfigured, LAUNCH_PROMO } from './config/commerce';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { LicenseModal } from './components/LicenseModal';
@@ -62,6 +63,17 @@ export default function App() {
   const [license, setLicense] = useState<StoredLicense | null>(() => loadStoredLicense());
   const [licenseModalOpen, setLicenseModalOpen] = useState(false);
   const [importedVault, setImportedVault] = useState<VaultMap | null>(null);
+  const [bannerCopied, setBannerCopied] = useState(false);
+
+  const handleCopyPromo = async () => {
+    try {
+      await navigator.clipboard.writeText(LAUNCH_PROMO.code);
+      setBannerCopied(true);
+      setTimeout(() => setBannerCopied(false), 1800);
+    } catch {
+      // Ignore clipboard failure cleanly
+    }
+  };
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const isPro = Boolean(license);
@@ -136,6 +148,37 @@ export default function App() {
         onToggleLocale={() => setLocale((prev) => (prev === 'en' ? 'zh' : 'en'))}
         onOpenLicenseModal={() => setLicenseModalOpen(true)}
       />
+
+      {!isPro && isCheckoutConfigured && (
+        <div className="border-b border-emerald-200 bg-emerald-50/90 px-4 py-2 text-center text-xs text-emerald-950">
+          <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-2">
+            <span className="font-medium">
+              {locale === 'zh'
+                ? `首发早鸟（限前 ${LAUNCH_PROMO.maxRedemptions} 名）：Pro 终身版立减 $20，结账仅 $${LAUNCH_PROMO.promoUsd}`
+                : `Launch deal (first ${LAUNCH_PROMO.maxRedemptions} buyers): Pro Lifetime $${LAUNCH_PROMO.promoUsd} (reg. $${LAUNCH_PROMO.regularUsd})`}
+            </span>
+            <button
+              type="button"
+              onClick={handleCopyPromo}
+              className="inline-flex items-center gap-1 rounded-md border border-emerald-300 bg-white px-2 py-0.5 font-mono text-[11px] font-semibold text-emerald-800 transition hover:bg-emerald-100"
+            >
+              {bannerCopied ? (
+                <Check className="h-3 w-3 text-emerald-600" />
+              ) : (
+                <Copy className="h-3 w-3" />
+              )}
+              <span>{bannerCopied ? t.copied : LAUNCH_PROMO.code}</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setLicenseModalOpen(true)}
+              className="font-semibold text-emerald-800 underline underline-offset-2 hover:text-emerald-950"
+            >
+              {locale === 'zh' ? '立即抢购 →' : 'Claim deal →'}
+            </button>
+          </div>
+        </div>
+      )}
 
       <main>
         {/* Hero */}

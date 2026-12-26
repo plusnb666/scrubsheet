@@ -57,7 +57,7 @@
   "social_posts": [
     {
       "id": "soc-001-launch",
-      "text": "Stop pasting raw customer CSVs and sk- API keys into ChatGPT. ScrubSheet scrubs PII & secrets 100% locally inside your browser with reversible tokens. Verify 0 KB leaves your tab in DevTools. Try free: https://scrubsheet.bond",
+      "text": "Stop pasting raw customer CSVs and sk- API keys into ChatGPT. ScrubSheet scrubs PII & secrets 100% locally inside your browser with reversible tokens. Verify 0 KB leaves your tab. Launch deal (first 10 buyers): $9 w/ code FIRST10 -> https://scrubsheet.bond",
       "url": "https://scrubsheet.bond",
       "published_channels": {}
     },
@@ -81,7 +81,7 @@
     },
     {
       "id": "soc-005-bilingual",
-      "text": "Built a zero-backend bilingual (EN/中文) CSV & log anonymizer. 500 rows free forever, $29 one-time Pro for unlimited local rows + Vault Map export + custom regex. Live demo: https://scrubsheet.bond",
+      "text": "Built a zero-backend bilingual (EN/中文) CSV & log anonymizer. 50 rows free forever, $29 one-time Pro (launch deal: $9 for first 10 buyers w/ code FIRST10) for unlimited local rows + Vault Map export + custom regex. Live: https://scrubsheet.bond",
       "url": "https://scrubsheet.bond",
       "published_channels": {}
     }

@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { ExternalLink, KeyRound, Loader2, X } from 'lucide-react';
-import { CHECKOUT_URL, isCheckoutConfigured, PRICING } from '../config/commerce';
+import { Check, Copy, ExternalLink, KeyRound, Loader2, X } from 'lucide-react';
+import { CHECKOUT_URL, isCheckoutConfigured, LAUNCH_PROMO, PRICING } from '../config/commerce';
 import {
   activateLicenseKey,
   clearStoredLicense,
@@ -28,6 +28,17 @@ export function LicenseModal({
   const [keyInput, setKeyInput] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [copiedCode, setCopiedCode] = useState(false);
+
+  const handleCopyCode = async () => {
+    try {
+      await navigator.clipboard.writeText(LAUNCH_PROMO.code);
+      setCopiedCode(true);
+      setTimeout(() => setCopiedCode(false), 1800);
+    } catch {
+      // Ignore clipboard failure cleanly
+    }
+  };
 
   if (!open) return null;
 
@@ -111,11 +122,35 @@ export function LicenseModal({
                   <span className="text-xs font-semibold text-slate-900">
                     {locale === 'zh' ? 'ScrubSheet Pro 终身买断' : 'ScrubSheet Pro Lifetime'}
                   </span>
-                  <span className="font-mono text-sm font-semibold text-emerald-800">
-                    ${PRICING.proLifetimeUsd}
-                  </span>
+                  <div className="flex items-baseline gap-1.5">
+                    <span className="font-mono text-sm font-semibold text-emerald-800">
+                      ${LAUNCH_PROMO.promoUsd}
+                    </span>
+                    <span className="font-mono text-[11px] text-slate-400 line-through">
+                      ${PRICING.proLifetimeUsd}
+                    </span>
+                  </div>
                 </div>
-                <p className="mt-1 text-[11px] leading-relaxed text-slate-600">
+                <div className="mt-2 flex items-center justify-between gap-2 rounded-lg border border-emerald-200 bg-white px-2.5 py-1.5 text-[11px] text-emerald-900">
+                  <span>
+                    {locale === 'zh'
+                      ? `前 ${LAUNCH_PROMO.maxRedemptions} 名立减 $20 折扣码：`
+                      : `First ${LAUNCH_PROMO.maxRedemptions} buyers code:`}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={handleCopyCode}
+                    className="inline-flex items-center gap-1 rounded bg-emerald-100 px-1.5 py-0.5 font-mono font-semibold text-emerald-800 hover:bg-emerald-200"
+                  >
+                    {copiedCode ? (
+                      <Check className="h-3 w-3" />
+                    ) : (
+                      <Copy className="h-3 w-3" />
+                    )}
+                    <span>{copiedCode ? t.copied : LAUNCH_PROMO.code}</span>
+                  </button>
+                </div>
+                <p className="mt-2 text-[11px] leading-relaxed text-slate-600">
                   {locale === 'zh'
                     ? '不限行数、完整可逆还原、导出映射字典与自定义正则。付款后即刻发送激活码。'
                     : 'Unlimited local rows, full token restore, Vault Map exports & custom regex. Instant key delivery.'}
@@ -126,7 +161,11 @@ export function LicenseModal({
                   rel="noreferrer"
                   className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-slate-900 py-2.5 text-xs font-semibold text-white transition hover:bg-slate-800"
                 >
-                  <span>{locale === 'zh' ? '立即购买并获取激活码' : `Buy Pro Lifetime — $${PRICING.proLifetimeUsd}`}</span>
+                  <span>
+                    {locale === 'zh'
+                      ? `立即购买（用码 ${LAUNCH_PROMO.code} 仅 $${LAUNCH_PROMO.promoUsd}）`
+                      : `Buy Pro — $${LAUNCH_PROMO.promoUsd} with ${LAUNCH_PROMO.code}`}
+                  </span>
                   <ExternalLink className="h-3.5 w-3.5" />
                 </a>
               </div>
