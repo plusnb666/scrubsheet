@@ -1,4 +1,5 @@
 import { Globe, KeyRound, ShieldCheck } from 'lucide-react';
+import { isCheckoutConfigured } from '../config/commerce';
 import type { Locale, Translations } from '../i18n/translations';
 
 interface HeaderProps {
@@ -62,7 +63,15 @@ export function Header({
             }`}
           >
             <KeyRound className="h-3.5 w-3.5" />
-            <span>{isPro ? t.proActive : t.activateLicense}</span>
+            <span>
+              {isPro
+                ? t.proActive
+                : isCheckoutConfigured
+                  ? locale === 'en'
+                    ? 'Get Pro'
+                    : '升级 Pro'
+                  : t.activateLicense}
+            </span>
           </button>
         </div>
       </div>

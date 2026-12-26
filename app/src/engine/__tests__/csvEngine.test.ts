@@ -66,9 +66,9 @@ describe('csvEngine', () => {
     expect(processed.totalPiiMatches).toBe(2);
   });
 
-  it('deduplicates, removes empty rows, and enforces 500-row free cap', () => {
+  it('deduplicates, removes empty rows, and enforces 50-row free cap', () => {
     const lines = ['id,email'];
-    for (let i = 1; i <= 520; i++) {
+    for (let i = 1; i <= 70; i++) {
       lines.push(`${i},user${i}@demo.test`);
     }
     const bigCsv = lines.join('\n');
@@ -79,8 +79,8 @@ describe('csvEngine', () => {
       hygiene: DEFAULT_HYGIENE,
       isPro: false,
     });
-    expect(freeRes.totalRows).toBe(520);
-    expect(freeRes.processedRows).toBe(500);
+    expect(freeRes.totalRows).toBe(70);
+    expect(freeRes.processedRows).toBe(50);
     expect(freeRes.truncatedRows).toBe(20);
 
     const proRes = processDataset(bigCsv, {
@@ -89,7 +89,7 @@ describe('csvEngine', () => {
       hygiene: DEFAULT_HYGIENE,
       isPro: true,
     });
-    expect(proRes.processedRows).toBe(520);
+    expect(proRes.processedRows).toBe(70);
     expect(proRes.truncatedRows).toBe(0);
   });
 });

@@ -1,22 +1,39 @@
 import { useRef, useState } from 'react';
-import { Check, Copy, RotateCcw, Upload } from 'lucide-react';
+import { Check, Copy, Lock, RotateCcw, Upload } from 'lucide-react';
+import { FREE_RESTORE_TOKEN_LIMIT } from '../config/commerce';
 import { parseVaultJson, rehydrateText, type VaultMap } from '../engine/scrubber';
 import type { Translations } from '../i18n/translations';
 
 interface RestorePanelProps {
   t: Translations;
   sessionVault: VaultMap;
+  isPro: boolean;
+  onOpenUpgrade: () => void;
   onImportVault: (vault: VaultMap) => void;
 }
 
-export function RestorePanel({ t, sessionVault, onImportVault }: RestorePanelProps) {
+export function RestorePanel({
+  t,
+  sessionVault,
+  isPro,
+  onOpenUpgrade,
+  onImportVault,
+}: RestorePanelProps) {
   const [aiText, setAiText] = useState('');
   const [vaultError, setVaultError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
 
-  const mappingCount = Object.keys(sessionVault.tokenToOriginal).length;
-  const restored = rehydrateText(aiText, sessionVault);
+  const allEntries = Object.entries(sessionVault.tokenToOriginal);
+  const mappingCount = allEntries.length;
+  const effectiveVault: VaultMap = isPro
+    ? sessionVault
+    : {
+        ...sessionVault,
+        tokenToOriginal: Object.fromEntries(allEntries.slice(0, FREE_RESTORE_TOKEN_LIMIT)),
+      };
+  const restored = rehydrateText(aiText, effectiveVault);
+  const restoreCapped = !isPro && mappingCount > FREE_RESTORE_TOKEN_LIMIT;
 
   const handleVaultFile = (file: File | undefined) => {
     if (!file) return;
@@ -127,6 +144,24 @@ export function RestorePanel({ t, sessionVault, onImportVault }: RestorePanelPro
           )}
         </div>
       </div>
+
+      {restoreCapped && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-900">
+          <div className="flex items-center gap-2">
+            <Lock className="h-4 w-4 shrink-0 text-amber-600" />
+            <span>
+              Free preview restores the first {FREE_RESTORE_TOKEN_LIMIT} of {mappingCount} unique tokens. Unlock Pro to restore all mappings locally.
+            </span>
+          </div>
+          <button
+            type="button"
+            onClick={onOpenUpgrade}
+            className="rounded-lg bg-slate-900 px-3 py-1.5 font-semibold text-white transition hover:bg-slate-800"
+          >
+            {t.upgradeCta}
+          </button>
+        </div>
+      )}
     </div>
   );
 }

@@ -1,6 +1,7 @@
 export type PaymentProvider = 'creem' | 'lemonsqueezy' | 'gumroad' | 'unconfigured';
 
-export const FREE_ROW_LIMIT = 500;
+export const FREE_ROW_LIMIT = 50;
+export const FREE_RESTORE_TOKEN_LIMIT = 3;
 
 export const PRICING = {
   proLifetimeUsd: 29,

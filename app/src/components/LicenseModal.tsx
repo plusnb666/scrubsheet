@@ -1,13 +1,15 @@
 import { useState } from 'react';
-import { KeyRound, Loader2, X } from 'lucide-react';
+import { ExternalLink, KeyRound, Loader2, X } from 'lucide-react';
+import { CHECKOUT_URL, isCheckoutConfigured, PRICING } from '../config/commerce';
 import {
   activateLicenseKey,
   clearStoredLicense,
   type StoredLicense,
 } from '../engine/license';
-import type { Translations } from '../i18n/translations';
+import type { Locale, Translations } from '../i18n/translations';
 
 interface LicenseModalProps {
+  locale: Locale;
   t: Translations;
   open: boolean;
   license: StoredLicense | null;
@@ -16,6 +18,7 @@ interface LicenseModalProps {
 }
 
 export function LicenseModal({
+  locale,
   t,
   open,
   license,
@@ -101,43 +104,78 @@ export function LicenseModal({
             </div>
           </div>
         ) : (
-          <form onSubmit={handleActivate} className="mt-5 space-y-4">
-            <div>
-              <input
-                type="text"
-                value={keyInput}
-                onChange={(e) => {
-                  setKeyInput(e.target.value);
-                  setError(null);
-                }}
-                placeholder={t.modalPlaceholder}
-                autoFocus
-                className="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 font-mono text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:bg-white focus:outline-none"
-              />
-              {import.meta.env.DEV && (
-                <p className="mt-1.5 text-[11px] text-slate-500">{t.modalDevHint}</p>
-              )}
-              {error && <p className="mt-2 text-xs text-red-600">{error}</p>}
+          <div className="mt-5 space-y-4">
+            {isCheckoutConfigured && (
+              <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-4">
+                <div className="flex items-baseline justify-between gap-2">
+                  <span className="text-xs font-semibold text-slate-900">
+                    {locale === 'zh' ? 'ScrubSheet Pro 终身买断' : 'ScrubSheet Pro Lifetime'}
+                  </span>
+                  <span className="font-mono text-sm font-semibold text-emerald-800">
+                    ${PRICING.proLifetimeUsd}
+                  </span>
+                </div>
+                <p className="mt-1 text-[11px] leading-relaxed text-slate-600">
+                  {locale === 'zh'
+                    ? '不限行数、完整可逆还原、导出映射字典与自定义正则。付款后即刻发送激活码。'
+                    : 'Unlimited local rows, full token restore, Vault Map exports & custom regex. Instant key delivery.'}
+                </p>
+                <a
+                  href={CHECKOUT_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-slate-900 py-2.5 text-xs font-semibold text-white transition hover:bg-slate-800"
+                >
+                  <span>{locale === 'zh' ? '立即购买并获取激活码' : `Buy Pro Lifetime — $${PRICING.proLifetimeUsd}`}</span>
+                  <ExternalLink className="h-3.5 w-3.5" />
+                </a>
+              </div>
+            )}
+
+            <div className="flex items-center gap-2 text-[10px] font-medium tracking-wide text-slate-400 uppercase">
+              <span className="h-px flex-1 bg-slate-200" />
+              <span>{locale === 'zh' ? '已有激活码？' : 'Already have a key?'}</span>
+              <span className="h-px flex-1 bg-slate-200" />
             </div>
 
-            <div className="flex justify-end gap-2">
-              <button
-                type="button"
-                onClick={onClose}
-                className="rounded-lg border border-slate-200 px-3.5 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50"
-              >
-                {t.modalCancel}
-              </button>
-              <button
-                type="submit"
-                disabled={loading || !keyInput.trim()}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-4 py-2 text-xs font-semibold text-white transition hover:bg-slate-800 disabled:opacity-50"
-              >
-                {loading && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
-                <span>{t.modalActivate}</span>
-              </button>
-            </div>
-          </form>
+            <form onSubmit={handleActivate} className="space-y-4">
+              <div>
+                <input
+                  type="text"
+                  value={keyInput}
+                  onChange={(e) => {
+                    setKeyInput(e.target.value);
+                    setError(null);
+                  }}
+                  placeholder={t.modalPlaceholder}
+                  autoFocus={!isCheckoutConfigured}
+                  className="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 font-mono text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:bg-white focus:outline-none"
+                />
+                {import.meta.env.DEV && (
+                  <p className="mt-1.5 text-[11px] text-slate-500">{t.modalDevHint}</p>
+                )}
+                {error && <p className="mt-2 text-xs text-red-600">{error}</p>}
+              </div>
+
+              <div className="flex justify-end gap-2">
+                <button
+                  type="button"
+                  onClick={onClose}
+                  className="rounded-lg border border-slate-200 px-3.5 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                >
+                  {t.modalCancel}
+                </button>
+                <button
+                  type="submit"
+                  disabled={loading || !keyInput.trim()}
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-4 py-2 text-xs font-semibold text-white transition hover:bg-slate-800 disabled:opacity-50"
+                >
+                  {loading && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
+                  <span>{t.modalActivate}</span>
+                </button>
+              </div>
+            </form>
+          </div>
         )}
       </div>
     </div>

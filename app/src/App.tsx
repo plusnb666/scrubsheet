@@ -333,6 +333,8 @@ export default function App() {
             <RestorePanel
               t={t}
               sessionVault={activeVault}
+              isPro={isPro}
+              onOpenUpgrade={() => setLicenseModalOpen(true)}
               onImportVault={(vault) => setImportedVault(vault)}
             />
           )}
@@ -351,6 +353,7 @@ export default function App() {
       <Footer locale={locale} t={t} />
 
       <LicenseModal
+        locale={locale}
         t={t}
         open={licenseModalOpen}
         license={license}

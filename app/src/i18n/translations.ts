@@ -179,7 +179,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       'Direct checkout link is being finalized. Contact support for immediate early-bird access or enter your license key below.',
     freeFeatures: [
       '100% browser-side, zero uploads',
-      'Up to 500 rows per file',
+      'Up to 50 rows per file',
       'All 7 built-in PII & secret rules',
       'Luhn card & China ID checksum validation',
       'Partial Mask & Full Redact exports',
@@ -308,7 +308,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       '在线收银台正在完成最终接入。可邮件联系获取早鸟授权，或直接在下方输入激活码解锁。',
     freeFeatures: [
       '100% 浏览器本地运行，零数据上传',
-      '单文件最高处理 500 行',
+      '单文件最高处理 50 行',
       '内置 7 大隐私与密钥检测规则',
       '银行卡 Luhn 与中国身份证国标校验',
       '支持部分掩码 / 完全隐去模式导出',
