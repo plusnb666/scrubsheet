@@ -15,8 +15,8 @@
 - **Promo Copies**: 0
 
 ## System Health
-- **Live Site**: OK (HTTP 200, 429.3 ms)
-- **Checkout URL**: OK (HTTP 200, 963.0 ms)
+- **Live Site**: OK (HTTP 200, 398.5 ms)
+- **Checkout URL**: OK (HTTP 200, 926.5 ms)
 
 ## Alerts & Action Triggers
 - None (all configured checks healthy)
