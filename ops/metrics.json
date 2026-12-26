@@ -20,6 +20,16 @@
       "site_ok": true,
       "checkout_ok": true,
       "alerts_count": 0
+    },
+    {
+      "date": "2026-12-26",
+      "paid_orders": 0,
+      "revenue_usd": 0.0,
+      "expenses_usd": 0.69,
+      "net_profit_usd": -0.69,
+      "site_ok": true,
+      "checkout_ok": true,
+      "alerts_count": 0
     }
   ]
 }

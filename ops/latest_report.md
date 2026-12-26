@@ -1,4 +1,4 @@
-# ScrubSheet Daily Ops Report — 2026-12-25
+# ScrubSheet Daily Ops Report — 2026-12-26
 
 ## Financials (All-Time)
 - **Paid Orders**: 0 (+0 synced today)
@@ -9,8 +9,8 @@
 - **Gross Margin**: 0.0%
 
 ## System Health
-- **Live Site**: OK (HTTP 200, 344.5 ms)
-- **Checkout URL**: OK (HTTP 200, 751.2 ms)
+- **Live Site**: OK (HTTP 200, 469.4 ms)
+- **Checkout URL**: OK (HTTP 200, 778.3 ms)
 
 ## Alerts & Action Triggers
 - None (all configured checks healthy)
