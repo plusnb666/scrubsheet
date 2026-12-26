@@ -8,9 +8,15 @@
 - **Net Profit**: $-0.69
 - **Gross Margin**: 0.0%
 
+## Traffic (Self-Hosted Analytics)
+- **All-Time Views**: 3
+- **Today Views**: 3
+- **Checkout Clicks**: 0
+- **Promo Copies**: 0
+
 ## System Health
-- **Live Site**: OK (HTTP 200, 469.4 ms)
-- **Checkout URL**: OK (HTTP 200, 778.3 ms)
+- **Live Site**: OK (HTTP 200, 429.3 ms)
+- **Checkout URL**: OK (HTTP 200, 963.0 ms)
 
 ## Alerts & Action Triggers
 - None (all configured checks healthy)
