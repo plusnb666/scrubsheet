@@ -31,6 +31,7 @@ export const LICENSE_PROXY_URL = (import.meta.env.VITE_LICENSE_PROXY_URL ?? '').
 export const ANALYTICS_DOMAIN = (import.meta.env.VITE_ANALYTICS_DOMAIN ?? '').trim();
 export const GOATCOUNTER_CODE = (import.meta.env.VITE_GOATCOUNTER_CODE ?? '').trim();
 export const CF_ANALYTICS_TOKEN = (import.meta.env.VITE_CF_ANALYTICS_TOKEN ?? '').trim();
+export const SELF_ANALYTICS_URL = (import.meta.env.VITE_SELF_ANALYTICS_URL ?? '').trim().replace(/\/+$/, '');
 export const SUPPORT_EMAIL = (import.meta.env.VITE_SUPPORT_EMAIL ?? '').trim();
 
 export const isCheckoutConfigured = Boolean(

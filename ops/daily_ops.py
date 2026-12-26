@@ -80,6 +80,16 @@ def check_url(url: str, timeout: int = 10) -> dict[str, Any]:
         }
 
 
+def fetch_self_analytics(base_url: str, token: str = "") -> dict[str, Any]:
+    url = f"{base_url.rstrip('/')}/stats"
+    headers = {"Accept": "application/json", "User-Agent": "ScrubSheet-DailyOps/1.0"}
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    req = urllib.request.Request(url, headers=headers)
+    with urllib.request.urlopen(req, timeout=15) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+
 def fetch_creem_transactions(api_key: str) -> list[dict[str, Any]]:
     base_url = "https://test-api.creem.io/v1" if api_key.startswith("creem_test_") else "https://api.creem.io/v1"
     url = f"{base_url}/transactions/search?page_number=1&page_size=50"
@@ -278,12 +288,26 @@ def format_report(
     new_orders_synced: int,
     alerts: list[str],
     date_str: str,
+    traffic: dict[str, Any] | None = None,
 ) -> str:
     def health_line(label: str, h: dict[str, Any]) -> str:
         if not h.get("configured"):
             return f"- **{label}**: Not configured yet"
         state = "OK" if h.get("ok") else "FAIL"
         return f"- **{label}**: {state} (HTTP {h.get('status')}, {h.get('latency_ms')} ms)"
+
+    traffic_block = ""
+    if traffic is not None:
+        today_views = (traffic.get("daily") or {}).get(date_str, 0)
+        checkout_clicks = (traffic.get("events") or {}).get("checkout-click", 0)
+        promo_copies = (traffic.get("events") or {}).get("promo-copy", 0)
+        traffic_block = f"""
+## Traffic (Self-Hosted Analytics)
+- **All-Time Views**: {traffic.get('total_views', 0)}
+- **Today Views**: {today_views}
+- **Checkout Clicks**: {checkout_clicks}
+- **Promo Copies**: {promo_copies}
+"""
 
     alert_block = (
         "\n".join(f"- {a}" for a in alerts)
@@ -300,7 +324,7 @@ def format_report(
 - **Operating Expenses**: ${pnl['expenses_usd']:.2f}
 - **Net Profit**: ${pnl['net_profit_usd']:.2f}
 - **Gross Margin**: {pnl['gross_margin_pct']:.1f}%
-
+{traffic_block}
 ## System Health
 {health_line('Live Site', site_health)}
 {health_line('Checkout URL', checkout_health)}
@@ -332,7 +356,15 @@ def run_ops(args: argparse.Namespace) -> int:
     )
 
     new_orders_synced = 0
+    traffic: dict[str, Any] | None = None
     if not args.dry_run:
+        self_stats_url = os.environ.get("SELF_ANALYTICS_URL", "").strip()
+        stats_token = os.environ.get("STATS_TOKEN", "").strip()
+        if self_stats_url:
+            try:
+                traffic = fetch_self_analytics(self_stats_url, stats_token)
+            except Exception as exc:
+                print(f"[warn] Self analytics fetch failed: {exc}", file=sys.stderr)
         creem_key = os.environ.get("CREEM_API_KEY", "").strip()
         ls_key = os.environ.get("LEMONSQUEEZY_API_KEY", "").strip()
         ls_store = os.environ.get("LEMONSQUEEZY_STORE_ID", "").strip()
@@ -358,7 +390,7 @@ def run_ops(args: argparse.Namespace) -> int:
 
     pnl = compute_pnl(ledger)
     alerts = evaluate_alerts(ledger, pnl, site_health, checkout_health)
-    report = format_report(ledger, pnl, site_health, checkout_health, new_orders_synced, alerts, today_str)
+    report = format_report(ledger, pnl, site_health, checkout_health, new_orders_synced, alerts, today_str, traffic=traffic)
 
     if not args.dry_run and (args.update_metrics or new_orders_synced > 0):
         save_json(ledger_path, ledger)

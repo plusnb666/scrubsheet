@@ -100,6 +100,36 @@ class DailyOpsTests(unittest.TestCase):
         self.assertEqual(daily_ops.ingest_transactions(ledger, orders), 1)
         self.assertEqual(daily_ops.ingest_transactions(ledger, orders), 0)
 
+    def test_format_report_includes_self_analytics_traffic(self):
+        ledger = {"project": "ScrubSheet"}
+        pnl = {
+            "paid_orders": 0,
+            "revenue_usd": 0.0,
+            "fees_usd": 0.0,
+            "expenses_usd": 0.69,
+            "net_profit_usd": -0.69,
+            "gross_margin_pct": 0.0,
+        }
+        traffic = {
+            "total_views": 42,
+            "daily": {"2026-12-26": 17},
+            "events": {"checkout-click": 5, "promo-copy": 8},
+        }
+        report = daily_ops.format_report(
+            ledger,
+            pnl,
+            {"configured": False, "ok": True},
+            {"configured": False, "ok": True},
+            0,
+            [],
+            "2026-12-26",
+            traffic=traffic,
+        )
+        self.assertIn("Traffic (Self-Hosted Analytics)", report)
+        self.assertIn("42", report)
+        self.assertIn("17", report)
+        self.assertIn("5", report)
+
     def test_format_report_contains_key_sections(self):
         ledger = {"project": "ScrubSheet"}
         pnl = {

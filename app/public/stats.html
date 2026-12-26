@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>ScrubSheet 实时访问统计看板</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <style>
+      body { font-family: Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; margin: 0; background: #f8fafc; color: #0f172a; }
+      header { background: #fff; border-bottom: 1px solid #e2e8f0; padding: 14px 20px; }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+      .head-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+      .brand { font-weight: 700; color: #0f172a; text-decoration: none; font-size: 16px; }
+      .badge { font-family: ui-monospace, monospace; font-size: 11px; color: #065f46; background: #ecfdf5; border: 1px solid #a7f3d0; padding: 3px 9px; border-radius: 999px; }
+      main { padding: 24px 0 48px; }
+      .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 16px 18px; }
+      .config-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; align-items: center; }
+      input { border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px 10px; font-size: 12px; font-family: ui-monospace, monospace; background: #f8fafc; color: #0f172a; }
+      button { background: #0f172a; color: #fff; border: none; border-radius: 8px; padding: 8px 14px; font-size: 12px; font-weight: 600; cursor: pointer; }
+      button.ghost { background: #fff; color: #0f172a; border: 1px solid #cbd5e1; }
+      .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 16px; }
+      .kpi-label { font-size: 12px; color: #64748b; }
+      .kpi-val { font-family: ui-monospace, monospace; font-size: 28px; font-weight: 700; margin-top: 4px; }
+      .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; margin-bottom: 16px; }
+      h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; color: #64748b; margin: 0 0 12px; }
+      .bars { display: flex; align-items: flex-end; gap: 6px; height: 140px; padding-top: 12px; }
+      .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; }
+      .bar { width: 100%; background: #10b981; border-radius: 4px 4px 0 0; min-height: 2px; }
+      .bar-num { font-family: ui-monospace, monospace; font-size: 10px; color: #475569; margin-bottom: 2px; }
+      .bar-day { font-family: ui-monospace, monospace; font-size: 10px; color: #94a3b8; margin-top: 4px; }
+      table { width: 100%; border-collapse: collapse; font-size: 12px; }
+      th, td { text-align: left; padding: 7px 6px; border-bottom: 1px solid #f1f5f9; font-family: ui-monospace, monospace; }
+      th { color: #64748b; font-weight: 600; font-size: 11px; }
+      .num { text-align: right; font-weight: 600; }
+      .muted { color: #64748b; font-size: 12px; }
+      .err { color: #b91c1c; background: #fef2f2; border: 1px solid #fecaca; padding: 10px 12px; border-radius: 10px; font-size: 12px; margin-bottom: 14px; display: none; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap head-row">
+        <div>
+          <a class="brand" href="./">ScrubSheet</a>
+          <span class="muted"> / 实时自建统计看板</span>
+        </div>
+        <span class="badge" id="statusBadge">等待连接</span>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="card config-bar">
+        <input id="apiUrl" style="flex:1;min-width:260px" placeholder="填入你的 Cloudflare Worker 地址，如 https://scrubsheet-stats.xxx.workers.dev" />
+        <input id="apiToken" style="width:160px" placeholder="Token（可选）" type="password" />
+        <button id="saveBtn">连接并刷新</button>
+        <button class="ghost" id="autoBtn">自动刷新: 开</button>
+      </div>
+
+      <div id="errBox" class="err"></div>
+
+      <div class="kpis">
+        <div class="card"><div class="kpi-label">总访问量 (PV)</div><div class="kpi-val" id="kpiTotal">—</div></div>
+        <div class="card"><div class="kpi-label">今日访问 (Today)</div><div class="kpi-val" id="kpiToday">—</div></div>
+        <div class="card"><div class="kpi-label">点击购买 (checkout-click)</div><div class="kpi-val" id="kpiCheckout" style="color:#059669">—</div></div>
+        <div class="card"><div class="kpi-label">复制折扣码 (promo-copy)</div><div class="kpi-val" id="kpiPromo" style="color:#d97706">—</div></div>
+      </div>
+
+      <div class="card" style="margin-bottom:16px">
+        <h2>近 14 天访问趋势</h2>
+        <div class="bars" id="dailyBars"></div>
+      </div>
+
+      <div class="grid2">
+        <div class="card"><h2>热门页面 (Pages)</h2><table><tbody id="pagesTbl"></tbody></table></div>
+        <div class="card"><h2>流量来源 (Referrers)</h2><table><tbody id="refTbl"></tbody></table></div>
+        <div class="card"><h2>国家 / 地区 (Countries)</h2><table><tbody id="countryTbl"></tbody></table></div>
+        <div class="card"><h2>转化事件 (Events)</h2><table><tbody id="eventsTbl"></tbody></table></div>
+      </div>
+
+      <div class="card">
+        <h2>最近 20 条实时记录</h2>
+        <div style="overflow-x:auto">
+          <table>
+            <thead><tr><th>时间</th><th>类型</th><th>页面</th><th>来源</th><th>地区</th></tr></thead>
+            <tbody id="recentTbl"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      const BUILT_URL = '__SELF_ANALYTICS_URL__'.startsWith('__') ? '' : '__SELF_ANALYTICS_URL__';
+      const LS_URL = 'scrubsheet_stats_url';
+      const LS_TOKEN = 'scrubsheet_stats_token';
+      const apiUrlEl = document.getElementById('apiUrl');
+      const apiTokenEl = document.getElementById('apiToken');
+      const statusBadge = document.getElementById('statusBadge');
+      const errBox = document.getElementById('errBox');
+      let autoRefresh = true;
+      let timer = null;
+
+      apiUrlEl.value = localStorage.getItem(LS_URL) || BUILT_URL || '';
+      apiTokenEl.value = localStorage.getItem(LS_TOKEN) || '';
+
+      function renderKV(tbodyId, obj) {
+        const tbody = document.getElementById(tbodyId);
+        const rows = Object.entries(obj || {}).sort((a, b) => b[1] - a[1]).slice(0, 12);
+        tbody.innerHTML = rows.length
+          ? rows.map(([k, v]) => `<tr><td>${k}</td><td class="num">${v}</td></tr>`).join('')
+          : '<tr><td class="muted">暂无数据</td></tr>';
+      }
+
+      function renderBars(daily) {
+        const container = document.getElementById('dailyBars');
+        const days = [];
+        for (let i = 13; i >= 0; i--) {
+          const d = new Date(Date.now() - i * 86400000).toISOString().slice(0, 10);
+          days.push([d, (daily && daily[d]) || 0]);
+        }
+        const max = Math.max(1, ...days.map((x) => x[1]));
+        container.innerHTML = days
+          .map(([d, n]) => {
+            const pct = Math.round((n / max) * 100);
+            return `<div class="bar-col"><div class="bar-num">${n || ''}</div><div class="bar" style="height:${pct}%"></div><div class="bar-day">${d.slice(5)}</div></div>`;
+          })
+          .join('');
+      }
+
+      async function loadStats() {
+        const base = apiUrlEl.value.trim().replace(/\/+$/, '');
+        if (!base) {
+          statusBadge.textContent = '待配置 Worker 地址';
+          return;
+        }
+        errBox.style.display = 'none';
+        const token = apiTokenEl.value.trim();
+        const url = token ? `${base}/stats?token=${encodeURIComponent(token)}` : `${base}/stats`;
+        try {
+          const res = await fetch(url);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          const today = new Date().toISOString().slice(0, 10);
+          document.getElementById('kpiTotal').textContent = (data.total_views || 0).toLocaleString();
+          document.getElementById('kpiToday').textContent = ((data.daily && data.daily[today]) || 0).toLocaleString();
+          document.getElementById('kpiCheckout').textContent = ((data.events && data.events['checkout-click']) || 0).toLocaleString();
+          document.getElementById('kpiPromo').textContent = ((data.events && data.events['promo-copy']) || 0).toLocaleString();
+          renderBars(data.daily);
+          renderKV('pagesTbl', data.pages);
+          renderKV('refTbl', data.referrers);
+          renderKV('countryTbl', data.countries);
+          renderKV('eventsTbl', data.events);
+          document.getElementById('recentTbl').innerHTML = (data.recent || [])
+            .map(
+              (r) =>
+                `<tr><td>${(r.ts || '').replace('T', ' ').slice(5, 19)}</td><td>${r.event}</td><td>${r.path}</td><td>${r.referrer}</td><td>${r.country}</td></tr>`
+            )
+            .join('');
+          statusBadge.textContent = `已连接 · ${new Date().toLocaleTimeString()}`;
+        } catch (e) {
+          errBox.textContent = `拉取失败：${e.message}（请检查 Worker 地址、STATS_KV 绑定或 Token）`;
+          errBox.style.display = 'block';
+          statusBadge.textContent = '连接失败';
+        }
+      }
+
+      document.getElementById('saveBtn').onclick = () => {
+        localStorage.setItem(LS_URL, apiUrlEl.value.trim());
+        localStorage.setItem(LS_TOKEN, apiTokenEl.value.trim());
+        loadStats();
+      };
+
+      const autoBtn = document.getElementById('autoBtn');
+      autoBtn.onclick = () => {
+        autoRefresh = !autoRefresh;
+        autoBtn.textContent = `自动刷新: ${autoRefresh ? '开' : '关'}`;
+      };
+
+      loadStats();
+      timer = setInterval(() => {
+        if (autoRefresh && apiUrlEl.value.trim()) loadStats();
+      }, 15000);
+    </script>
+  </body>
+</html>
