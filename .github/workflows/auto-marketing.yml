@@ -1,9 +1,9 @@
-name: Automated SEO & Marketing Publisher
+name: Automated Daily SEO & Multi-Platform Publisher
 
 on:
   schedule:
-    # Mon & Thu 14:00 UTC = 22:00 UTC+8 / US morning peak
-    - cron: "0 14 * * 1,4"
+    # Daily at 14:00 UTC = 22:00 UTC+8 / US morning peak
+    - cron: "0 14 * * *"
   workflow_dispatch:
 
 permissions:
@@ -24,13 +24,19 @@ jobs:
       - name: Run Auto-Publish Unit Tests
         run: python -m unittest ops/test_auto_publish.py -v
 
-      - name: Run Official-API Auto-Publisher & IndexNow
+      - name: Run Daily Official-API Auto-Publisher & IndexNow
         env:
           DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
           HASHNODE_API_KEY: ${{ secrets.HASHNODE_API_KEY }}
           HASHNODE_PUB_ID: ${{ vars.HASHNODE_PUB_ID }}
           BSKY_HANDLE: ${{ vars.BSKY_HANDLE }}
           BSKY_APP_PASSWORD: ${{ secrets.BSKY_APP_PASSWORD }}
+          MASTODON_INSTANCE: ${{ vars.MASTODON_INSTANCE }}
+          MASTODON_ACCESS_TOKEN: ${{ secrets.MASTODON_ACCESS_TOKEN }}
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
         run: |
           python ops/auto_publish.py --update-queue
 
@@ -39,5 +45,5 @@ jobs:
           git config user.name "scrubsheet-ops-bot"
           git config user.email "ops-bot@users.noreply.github.com"
           git add ops/content_queue.json
-          git diff --cached --quiet || git commit -m "chore(marketing): record published posts"
+          git diff --cached --quiet || git commit -m "chore(marketing): daily published posts"
           git push

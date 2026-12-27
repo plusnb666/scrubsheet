@@ -80,7 +80,6 @@ class AutoPublishTests(unittest.TestCase):
                 ) as mocked:
                     auto_publish.run_publisher(args)
                     self.assertEqual(mocked.call_count, 1)
-                    # Second run must skip already-published article
                     auto_publish.run_publisher(args)
                     self.assertEqual(mocked.call_count, 1)
             after = json.loads(q_path.read_text(encoding="utf-8"))
@@ -99,6 +98,47 @@ class AutoPublishTests(unittest.TestCase):
             )
         self.assertEqual(uri, "at://did:plc:abc/app.bsky.feed.post/xyz")
         self.assertEqual(mocked.call_count, 2)
+
+    def test_mastodon_posts_status(self):
+        with mock.patch.object(
+            auto_publish, "_post_json", return_value=(200, {"url": "https://mastodon.social/@user/123"})
+        ) as mocked:
+            url = auto_publish.publish_to_mastodon(
+                "https://mastodon.social/",
+                "tok123",
+                {"text": "Try ScrubSheet https://scrubsheet.bond"},
+            )
+        self.assertEqual(url, "https://mastodon.social/@user/123")
+        self.assertEqual(mocked.call_args[0][0], "https://mastodon.social/api/v1/statuses")
+        self.assertEqual(mocked.call_args[1]["headers"]["Authorization"], "Bearer tok123")
+
+    def test_x_oauth1_header_and_publish(self):
+        header = auto_publish.build_oauth1_header(
+            "POST",
+            "https://api.twitter.com/2/tweets",
+            "ck",
+            "cs",
+            "tk",
+            "ts",
+            nonce="nonce1",
+            timestamp="1700000000",
+        )
+        self.assertTrue(header.startswith("OAuth "))
+        self.assertIn('oauth_consumer_key="ck"', header)
+        self.assertIn('oauth_signature="', header)
+        with mock.patch.object(auto_publish, "_post_json", return_value=(201, {"data": {"id": "999"}})) as mocked:
+            url = auto_publish.publish_to_x("ck", "cs", "tk", "ts", {"text": "Hello X"})
+        self.assertEqual(url, "https://x.com/i/web/status/999")
+        self.assertEqual(mocked.call_args[0][0], "https://api.twitter.com/2/tweets")
+
+    def test_queue_remaining_count(self):
+        items = [
+            {"id": "1", "published_channels": {"devto": {"url": "u1"}}},
+            {"id": "2", "published_channels": {}},
+            {"id": "3", "published_channels": {}},
+        ]
+        self.assertEqual(auto_publish.check_queue_remaining(items, "devto"), 2)
+        self.assertEqual(auto_publish.check_queue_remaining(items, "hashnode"), 3)
 
 
 if __name__ == "__main__":

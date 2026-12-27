@@ -6,18 +6,16 @@
     "https://scrubsheet.bond/",
     "https://scrubsheet.bond/guides/anonymize-csv-for-chatgpt.html",
     "https://scrubsheet.bond/guides/remove-api-keys-from-logs.html",
-    "https://scrubsheet.bond/guides/china-id-phone-local-scrubber.html"
+    "https://scrubsheet.bond/guides/china-id-phone-local-scrubber.html",
+    "https://scrubsheet.bond/guides/gdpr-csv-cleaner-browser.html",
+    "https://scrubsheet.bond/guides/scrub-json-for-claude-deepseek.html",
+    "https://scrubsheet.bond/guides/scrub-hr-payroll-spreadsheet-locally.html"
   ],
   "articles": [
     {
       "id": "art-reversible-llm-tokens",
       "title": "Why Naive [REDACTED] Breaks AI Analysis (and How Reversible Tokens Fix It)",
-      "tags": [
-        "privacy",
-        "ai",
-        "webdev",
-        "security"
-      ],
+      "tags": ["privacy", "ai", "webdev", "security"],
       "canonical_url": "https://scrubsheet.bond/guides/anonymize-csv-for-chatgpt.html",
       "body_markdown": "When people want to analyze a customer CSV with ChatGPT or Claude, the usual instinct is to find-and-replace sensitive fields with `[REDACTED]`.\n\nThat protects privacy, **but it destroys relational structure**. If every customer email becomes `[REDACTED_EMAIL]`, the LLM can no longer:\n- count unique active buyers,\n- group duplicate support tickets, or\n- detect repeat purchases across months.\n\n### The Better Pattern: Deterministic Reversible Tokens\n\nInstead of erasing identity relationships, map each unique PII value to a consistent placeholder inside your browser tab:\n\n```text\n# Raw CSV (unsafe to paste)\nCUS-1001, alice@acme.com, 4242 4242 4242 4242\nCUS-1001, alice@acme.com, 4242 4242 4242 4242\n\n# Scrubbed CSV (safe for LLMs)\nCUS-1001, <<EMAIL_001>>, <<CARD_001>>\nCUS-1001, <<EMAIL_001>>, <<CARD_001>>\n```\n\nBecause every occurrence of `alice@acme.com` becomes `<<EMAIL_001>>`, cohort math and joins stay 100% accurate. When the AI finishes summarizing, you paste the output back into a local re-hydration step to restore real values in memory.\n\n### Zero-Backend Guarantees\n\nNever upload sensitive customer files to an unknown \"cloud anonymizer.\" You can try this workflow 100% client-side at [ScrubSheet](https://scrubsheet.bond/guides/anonymize-csv-for-chatgpt.html) — open DevTools → Network while scrubbing to verify 0 KB leaves your device.",
       "published_channels": {
@@ -30,27 +28,105 @@
     {
       "id": "art-luhn-china-id-false-positives",
       "title": "Stopping False Positives in PII Scrubbers with Luhn & ISO 7064 Checksums",
-      "tags": [
-        "typescript",
-        "regex",
-        "security",
-        "privacy"
-      ],
+      "tags": ["typescript", "regex", "security", "privacy"],
       "canonical_url": "https://scrubsheet.bond/guides/china-id-phone-local-scrubber.html",
-      "body_markdown": "If you write a naive regex like `\\d{16,18}` to redact credit cards or government IDs from CSV exports, it immediately breaks real datasets by nuking order IDs, Unix timestamps, and tracking numbers.\n\nWhen building [ScrubSheet](https://scrubsheet.bond), a browser-only PII & secret scrubber, adding mathematical checksum validators eliminated almost all false positives:\n\n1. **Credit Cards (`Luhn Check`)**: Require 13–19 digits, reject repeated-digit sequences (`1111...`), and verify the Luhn mod-10 checksum before replacing.\n2. **China 18-digit Resident ID (`ISO 7064 MOD 11-2`)**: Validate both the embedded `YYYYMMDD` birthdate and the weighted mod-11 check character (`1 0 X 9 8 7 6 5 4 3 2`).\n3. **IPv4 Addresses**: Verify each octet is `0–255` with no leading zeros.\n\nEven better: run all of this inside pure TypeScript in the browser tab so zero customer data ever hits a server.\n\nFull bilingual guide & live demo: [https://scrubsheet.bond/guides/china-id-phone-local-scrubber.html](https://scrubsheet.bond/guides/china-id-phone-local-scrubber.html)",
+      "body_markdown": "If you write a naive regex like `\\d{16,18}` to redact credit cards or government IDs from CSV exports, it immediately breaks real datasets by nuking order IDs, Unix timestamps, and tracking numbers.\n\nWhen building [ScrubSheet](https://scrubsheet.bond), a browser-only PII & secret scrubber, adding mathematical checksum validators eliminated almost all false positives:\n\n1. **Credit Cards (`Luhn Check`)**: Require 13–19 digits, reject repeated-digit sequences (`1111...`), and verify the Luhn mod-10 checksum before replacing.\n2. **China 18-digit Resident ID (`ISO 7064 MOD 11-2`)**: Validate both the embedded `YYYYMMDD` birthdate and the weighted mod-11 check character (`1 0 X 9 8 7 6 5 4 3 2`).\n3. **IPv4 Addresses**: Verify each octet is `0–255` with no leading zeros.\n\nEven better: run all of this inside pure TypeScript in the browser tab so zero customer data ever hits a server.\n\nFull bilingual guide & live demo: [https://scrubsheet.bond/guides/china-id-phone-local-scrubber.html](https://scrubsheet.bond/guides/china-id-phone-local-scrubber.html) (launch deal: first 10 Pro buyers get lifetime unlimited rows for `$9` with code `FIRST10`).",
       "published_channels": {}
     },
     {
       "id": "art-scrub-api-keys-from-logs",
       "title": "How to Strip OpenAI, GitHub, AWS & Stripe Keys From Debug Logs Locally",
-      "tags": [
-        "devops",
-        "security",
-        "llm",
-        "productivity"
-      ],
+      "tags": ["devops", "security", "ai", "productivity"],
       "canonical_url": "https://scrubsheet.bond/guides/remove-api-keys-from-logs.html",
-      "body_markdown": "Before pasting a stack trace into Slack, a GitHub Issue, or an AI coding assistant, check for high-entropy secrets.\n\nThe most common accidental leaks in server logs are:\n- OpenAI / Anthropic keys (`sk-proj-...`, `sk-ant-...`)\n- GitHub tokens (`ghp_...`, `github_pat_...`)\n- AWS Access Keys (`AKIA[0-9A-Z]{16}`)\n- Stripe keys (`sk_live_...`, `rk_live_...`)\n- Slack tokens (`xoxb-...`)\n- JWTs (`eyJ...`) and `Authorization: Bearer ...` headers\n\nI built a static browser utility ([ScrubSheet](https://scrubsheet.bond/guides/remove-api-keys-from-logs.html)) that catches all of these — plus IPv4s and emails — completely offline inside your browser memory, with zero server uploads.\n\nFree up to 500 lines with a built-in synthetic API log sample you can test in one click.",
+      "body_markdown": "Before pasting a stack trace into Slack, a GitHub Issue, or an AI coding assistant, check for high-entropy secrets.\n\nThe most common accidental leaks in server logs are:\n- OpenAI / Anthropic keys (`sk-proj-...`, `sk-ant-...`)\n- GitHub tokens (`ghp_...`, `github_pat_...`)\n- AWS Access Keys (`AKIA[0-9A-Z]{16}`)\n- Stripe keys (`sk_live_...`, `rk_live_...`)\n- Slack tokens (`xoxb-...`)\n- JWTs (`eyJ...`) and `Authorization: Bearer ...` headers\n\nI built a static browser utility ([ScrubSheet](https://scrubsheet.bond/guides/remove-api-keys-from-logs.html)) that catches all of these — plus IPv4s and emails — completely offline inside your browser memory, with zero server uploads.\n\nFree up to 50 lines with a built-in synthetic API log sample you can test in one click. First 10 Pro buyers get lifetime access for `$9` with code `FIRST10`.",
+      "published_channels": {}
+    },
+    {
+      "id": "art-gdpr-zero-subprocessor-csv",
+      "title": "GDPR Data Minimization Without Adding Another Cloud Sub-Processor",
+      "tags": ["gdpr", "privacy", "saas", "webdev"],
+      "canonical_url": "https://scrubsheet.bond/guides/gdpr-csv-cleaner-browser.html",
+      "body_markdown": "Every time a team uploads a customer CSV to a random \"free online CSV cleaner,\" they quietly create a new sub-processor risk under GDPR Article 5 and Article 28.\n\nA client-side, local-first utility solves the problem structurally:\n- Zero server storage\n- Zero data transfer logs\n- Zero DPA negotiation needed for internal cleanup\n\nWith [ScrubSheet](https://scrubsheet.bond/guides/gdpr-csv-cleaner-browser.html), you can select the **GDPR Export** preset, trim whitespace, drop empty rows, deduplicate exact records, hide full-name columns, and download a clean CSV — all in browser RAM.\n\nTry it free (50 rows, no signup) or grab lifetime Pro for `$9` with launch code `FIRST10`.",
+      "published_channels": {}
+    },
+    {
+      "id": "art-json-sanitize-claude-deepseek",
+      "title": "Sanitizing JSON API Responses Before Pasting Into Claude or DeepSeek",
+      "tags": ["json", "api", "ai", "developers"],
+      "canonical_url": "https://scrubsheet.bond/guides/scrub-json-for-claude-deepseek.html",
+      "body_markdown": "REST API responses and webhook payloads are packed with PII: user emails, phone numbers, client IPs, JWTs, and Bearer headers.\n\nInstead of hand-editing 80 lines of JSON before asking Claude or DeepSeek to debug a bug, paste the JSON array into a browser-side scrubber that:\n1. Detects JSON array schema automatically\n2. Lets you exclude sensitive keys like `password_hash` or `full_name`\n3. Replaces PII with consistent tokens (`<<EMAIL_001>>`, `<<IP_001>>`, `<<API_KEY_001>>`)\n4. Exports valid, formatted JSON ready to paste.\n\nTry the workflow locally at [ScrubSheet](https://scrubsheet.bond/guides/scrub-json-for-claude-deepseek.html). First 10 Pro buyers get unlimited rows + custom regex for `$9` using code `FIRST10`.",
+      "published_channels": {}
+    },
+    {
+      "id": "art-hr-payroll-local-anonymize",
+      "title": "How HR & Finance Teams Anonymize Payroll CSVs Before Using AI",
+      "tags": ["finance", "privacy", "excel", "ai"],
+      "canonical_url": "https://scrubsheet.bond/guides/scrub-hr-payroll-spreadsheet-locally.html",
+      "body_markdown": "HR and finance analysts love summarizing compensation bands, attrition, and department costs with AI — but payroll spreadsheets contain the most sensitive data in any company: SSNs, national IDs, mobile numbers, emails, and bank card numbers.\n\n### Practical Checklist\n- Drop employee `name` and `home_address` columns completely.\n- Mask or tokenize emails, phones, SSNs, and 18-digit national IDs using checksum verification.\n- Run the cleanup locally inside the browser so payroll never touches a third-party cloud.\n\nTry the built-in bilingual HR sample dataset at [ScrubSheet](https://scrubsheet.bond/guides/scrub-hr-payroll-spreadsheet-locally.html). Launch offer: `$9` lifetime Pro w/ code `FIRST10`.",
+      "published_channels": {}
+    },
+    {
+      "id": "art-rfc4180-csv-parsing-js",
+      "title": "Why String.split(',') Fails on Real CSVs (and a Clean RFC-4180 Parser in TypeScript)",
+      "tags": ["typescript", "javascript", "webdev", "programming"],
+      "canonical_url": "https://scrubsheet.bond/",
+      "body_markdown": "Almost every quick CSV script starts with `line.split(',')` — and breaks the moment a customer note contains a comma, an escaped quote (`\"\"`), or an embedded newline.\n\nWhen writing [ScrubSheet](https://scrubsheet.bond)'s zero-dependency browser CSV engine, a tiny 50-line RFC-4180 state machine handled:\n- Quoted fields containing commas\n- Escaped double quotes inside quoted strings\n- Embedded `\\n` and `\\r\\n` newlines inside cells\n- Automatic CSV vs TSV delimiter detection\n\nKeeping the parser pure TypeScript with zero heavy dependencies keeps the bundle tiny and blazing fast on large local spreadsheets.\n\nCheck out the live app at [https://scrubsheet.bond](https://scrubsheet.bond).",
+      "published_channels": {}
+    },
+    {
+      "id": "art-overlapping-regex-sanitization",
+      "title": "Handling Overlapping Matches Safely in Multi-Rule Regex Scrubbers",
+      "tags": ["regex", "typescript", "security", "coding"],
+      "canonical_url": "https://scrubsheet.bond/",
+      "body_markdown": "If you apply 7 different regex rules sequentially (`text = text.replace(r1, ...)` then `r2`), rule 2 can accidentally corrupt placeholders generated by rule 1 — or double-match a phone number inside a credit card string.\n\nThe clean solution used inside [ScrubSheet](https://scrubsheet.bond):\n1. Run all enabled built-in and custom rules against the **original unmodified input** and collect `(start, end, value, category)` spans.\n2. Sort spans by `start` ascending, then longest match first (`end` descending).\n3. Greedily accept non-overlapping spans and rebuild the output string in a single pass.\n\nZero double-replacement bugs, deterministic token numbering, and safe handling of invalid user regexes.\n\nTry it locally: [https://scrubsheet.bond](https://scrubsheet.bond).",
+      "published_channels": {}
+    },
+    {
+      "id": "art-devtools-verify-zero-upload",
+      "title": "Trust, Then Verify: How to Prove a Web App Never Uploads Your Data in 5 Seconds",
+      "tags": ["security", "privacy", "devtools", "webdev"],
+      "canonical_url": "https://scrubsheet.bond/",
+      "body_markdown": "Lots of websites slap a \"100% private\" badge on their hero section — then silently POST your file to an API endpoint.\n\nHere's how anyone can verify a client-side tool in 5 seconds:\n1. Open DevTools (`F12` or `Cmd+Option+I`).\n2. Switch to the **Network** tab and clear existing requests.\n3. Drop a CSV or log file and trigger processing.\n\nIf zero XHR/fetch requests fire while your data is parsed and scrubbed, you have real evidence it ran strictly on your own CPU.\n\n[ScrubSheet](https://scrubsheet.bond) was built with this exact architecture — free up to 50 rows, `$9` early-bird lifetime Pro with code `FIRST10`.",
+      "published_channels": {}
+    },
+    {
+      "id": "art-zero-backend-saas-architecture",
+      "title": "Building a $0/Month Micro-SaaS: Static React + Merchant of Record Licensing",
+      "tags": ["indiehackers", "saas", "webdev", "startup"],
+      "canonical_url": "https://scrubsheet.bond/",
+      "body_markdown": "Not every SaaS needs Kubernetes, Postgres, Redis, and a `$40/mo` cloud bill before making its first dollar.\n\n[ScrubSheet](https://scrubsheet.bond) runs on a lean zero-backend stack:\n- **Frontend**: React 19 + TypeScript + Tailwind v4 hosted free on GitHub Pages\n- **Processing**: 100% browser RAM (scales to millions of users for `$0`)\n- **Payments & Licensing**: Creem.io (Merchant of Record) with official client-side license activation API\n- **Ops & SEO**: Automated GitHub Actions daily health check, revenue sync, and IndexNow pings\n\nTotal fixed cost: a `$0.69` domain name. That's what makes a `$9` early-bird lifetime license (`FIRST10`) genuinely sustainable from day one.",
+      "published_channels": {}
+    },
+    {
+      "id": "art-mask-vs-token-vs-redact",
+      "title": "Mask vs. Redact vs. Reversible Token: Choosing the Right PII Strategy for AI",
+      "tags": ["privacy", "ai", "data", "security"],
+      "canonical_url": "https://scrubsheet.bond/guides/anonymize-csv-for-chatgpt.html",
+      "body_markdown": "Different workflows need different anonymization modes:\n\n- **Reversible Tokens (`<<EMAIL_001>>`)**: Best for LLM analysis where you need joins, cohort counts, and the ability to restore real values locally afterward.\n- **Partial Mask (`a***@acme.com`, `****-4242`)**: Best for support tickets, QA screenshots, and dev logs where humans still need format clues.\n- **Full Redact (`[REDACTED_EMAIL]`)**: Best for strict GDPR external exports where zero residual signal should remain.\n\nYou can switch between all three instantly with live previews at [ScrubSheet](https://scrubsheet.bond/guides/anonymize-csv-for-chatgpt.html).",
+      "published_channels": {}
+    },
+    {
+      "id": "art-custom-regex-internal-ids",
+      "title": "Scrubbing Internal Order IDs, Patient Codes & Tenant Slugs with Custom Regex",
+      "tags": ["regex", "data", "security", "productivity"],
+      "canonical_url": "https://scrubsheet.bond/",
+      "body_markdown": "Standard PII detectors cover emails, phones, cards, SSNs, IPs, and API keys — but every company also has proprietary identifiers like `ORD-2026-00491`, `PT-88321`, or `tenant_acme_prod`.\n\nWhen adding custom regex rules in a client-side scrubber, always guard against:\n- Invalid syntax (catch `SyntaxError` so the UI never crashes)\n- Zero-length match infinite loops (reject patterns that match `\"\"`)\n- Unintended collisions with built-in rules (resolve spans deterministically)\n\n[ScrubSheet](https://scrubsheet.bond) includes a safe custom regex builder alongside 7 built-in checksum-verified rules. Use code `FIRST10` for `$9` lifetime Pro (first 10 buyers).",
+      "published_channels": {}
+    },
+    {
+      "id": "art-cleaning-messy-csv-before-llm",
+      "title": "4 Quick CSV Hygiene Steps That Make ChatGPT Data Analysis Way More Accurate",
+      "tags": ["ai", "data", "csv", "productivity"],
+      "canonical_url": "https://scrubsheet.bond/guides/anonymize-csv-for-chatgpt.html",
+      "body_markdown": "Before you blame an LLM for hallucinating spreadsheet stats, check your CSV hygiene:\n\n1. **Trim stray whitespace** (`\" Alice \"` vs `\"Alice\"` splits group-bys in two)\n2. **Drop blank separator rows** exported from Excel\n3. **Deduplicate exact rows** that silently inflate revenue or user counts\n4. **Lowercase email addresses** (`ALICE@acme.com` vs `alice@acme.com`)\n\nPair those 4 transforms with reversible PII tokenization so you get cleaner **and** safer AI insights. Try it in one click at [ScrubSheet](https://scrubsheet.bond/guides/anonymize-csv-for-chatgpt.html).",
+      "published_channels": {}
+    },
+    {
+      "id": "art-jwt-bearer-log-leaks",
+      "title": "Why Pasting Authorization: Bearer JWTs Into AI Chats Is a Silent Security Risk",
+      "tags": ["security", "jwt", "api", "devops"],
+      "canonical_url": "https://scrubsheet.bond/guides/remove-api-keys-from-logs.html",
+      "body_markdown": "Developers are careful about hiding `sk-` OpenAI keys, yet routinely paste full `Authorization: Bearer eyJ...` headers from curl logs into AI chats.\n\nA JWT payload is only Base64URL-encoded — not encrypted — and often contains:\n- Internal user IDs & emails\n- Tenant / organization roles & scopes\n- Active session replay tokens until expiry\n\nAlways scrub `eyJ...` JWTs and `Bearer` headers locally before sharing debug snippets. [ScrubSheet](https://scrubsheet.bond/guides/remove-api-keys-from-logs.html) detects both automatically in browser memory.",
       "published_channels": {}
     }
   ],
@@ -82,6 +158,60 @@
     {
       "id": "soc-005-bilingual",
       "text": "Built a zero-backend bilingual (EN/中文) CSV & log anonymizer. 50 rows free forever, $29 one-time Pro (launch deal: $9 for first 10 buyers w/ code FIRST10) for unlimited local rows + Vault Map export + custom regex. Live: https://scrubsheet.bond",
+      "url": "https://scrubsheet.bond",
+      "published_channels": {}
+    },
+    {
+      "id": "soc-006-gdpr",
+      "text": "Uploading customer CSVs to a random online cleaner creates a new GDPR sub-processor. Scrub, deduplicate & redact directly in browser RAM instead — 0 KB uploaded: https://scrubsheet.bond/guides/gdpr-csv-cleaner-browser.html",
+      "url": "https://scrubsheet.bond/guides/gdpr-csv-cleaner-browser.html",
+      "published_channels": {}
+    },
+    {
+      "id": "soc-007-json",
+      "text": "Debugging webhook JSON with Claude or DeepSeek? Drop the JSON array into ScrubSheet to hide sensitive keys & tokenize emails/IPs/Bearer tokens locally before pasting: https://scrubsheet.bond/guides/scrub-json-for-claude-deepseek.html",
+      "url": "https://scrubsheet.bond/guides/scrub-json-for-claude-deepseek.html",
+      "published_channels": {}
+    },
+    {
+      "id": "soc-008-hr",
+      "text": "HR & Finance teams: analyze payroll CSVs with AI without leaking SSNs, national IDs, phones, or bank cards. One-click HR preset runs 100% locally in your browser: https://scrubsheet.bond/guides/scrub-hr-payroll-spreadsheet-locally.html",
+      "url": "https://scrubsheet.bond/guides/scrub-hr-payroll-spreadsheet-locally.html",
+      "published_channels": {}
+    },
+    {
+      "id": "soc-009-devtools",
+      "text": "Don't trust '100% private' badges blindly. Press F12 -> Network, clear logs, drop a CSV in ScrubSheet, and watch zero upload requests fire while scrubbing: https://scrubsheet.bond",
+      "url": "https://scrubsheet.bond",
+      "published_channels": {}
+    },
+    {
+      "id": "soc-010-jwt",
+      "text": "Reminder: JWTs (eyJ...) are Base64URL-encoded, NOT encrypted. Strip Authorization: Bearer headers before pasting curl/debug logs into AI chats: https://scrubsheet.bond/guides/remove-api-keys-from-logs.html",
+      "url": "https://scrubsheet.bond/guides/remove-api-keys-from-logs.html",
+      "published_channels": {}
+    },
+    {
+      "id": "soc-011-hygiene",
+      "text": "4 CSV cleanups that improve ChatGPT accuracy immediately: trim whitespace, drop empty rows, deduplicate exact rows, lowercase emails — plus tokenize PII locally: https://scrubsheet.bond",
+      "url": "https://scrubsheet.bond",
+      "published_channels": {}
+    },
+    {
+      "id": "soc-012-modes",
+      "text": "3 anonymization modes in 1 tool: Reversible Tokens (<<EMAIL_001>>), Partial Mask (a***@acme.com), Full Redact ([REDACTED_EMAIL]). Free 50 rows, $9 lifetime Pro w/ FIRST10: https://scrubsheet.bond",
+      "url": "https://scrubsheet.bond",
+      "published_channels": {}
+    },
+    {
+      "id": "soc-013-zh",
+      "text": "把 Excel/CSV 或报错日志贴给 ChatGPT / DeepSeek 之前，用纯本地浏览器工具一键脱敏身份证（国标校验）、手机号、银行卡和 API Key，数据不出浏览器：https://scrubsheet.bond/guides/china-id-phone-local-scrubber.html",
+      "url": "https://scrubsheet.bond/guides/china-id-phone-local-scrubber.html",
+      "published_channels": {}
+    },
+    {
+      "id": "soc-014-first10",
+      "text": "Zero-backend CSV, JSON & log PII scrubber built for safe AI workflows. Try the 3 built-in sample datasets in 1 click (no signup). First 10 Pro buyers get lifetime access for $9 w/ code FIRST10: https://scrubsheet.bond",
       "url": "https://scrubsheet.bond",
       "published_channels": {}
     }

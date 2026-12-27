@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>How to Scrub JSON Payloads for Claude, ChatGPT &amp; DeepSeek Locally — ScrubSheet</title>
+    <meta
+      name="description"
+      content="Sanitize JSON arrays and API responses containing emails, phones, JWTs, API keys, and card numbers inside your browser before pasting into Claude, ChatGPT, or DeepSeek."
+    />
+    <link rel="canonical" href="https://scrubsheet.bond/guides/scrub-json-for-claude-deepseek.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://scrubsheet.bond/guides/scrub-json-for-claude-deepseek.html" />
+    <meta property="og:title" content="Scrub JSON Payloads for Claude &amp; DeepSeek 100% Locally" />
+    <meta property="og:image" content="https://scrubsheet.bond/og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <style>
+      body { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; background: #f8fafc; color: #0f172a; line-height: 1.65; }
+      header { background: #fff; border-bottom: 1px solid #e2e8f0; padding: 14px 20px; }
+      .wrap { max-width: 780px; margin: 0 auto; }
+      .brand { font-weight: 700; color: #0f172a; text-decoration: none; font-size: 16px; }
+      .badge { font-family: ui-monospace, monospace; font-size: 11px; color: #065f46; background: #ecfdf5; border: 1px solid #a7f3d0; padding: 3px 9px; border-radius: 999px; float: right; }
+      main { padding: 48px 20px 64px; }
+      h1 { font-size: 32px; line-height: 1.25; margin: 0 0 16px; letter-spacing: -0.02em; }
+      h2 { font-size: 20px; margin: 32px 0 10px; }
+      p, li { color: #334155; font-size: 15px; }
+      pre { background: #0f172a; color: #e2e8f0; padding: 16px; border-radius: 10px; overflow-x: auto; font-size: 13px; }
+      .token { color: #34d399; }
+      .cta { margin: 36px 0 0; background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 24px; }
+      .btn { display: inline-block; background: #0f172a; color: #fff; text-decoration: none; padding: 11px 20px; border-radius: 10px; font-weight: 600; font-size: 14px; margin-top: 10px; }
+      footer { border-top: 1px solid #e2e8f0; background: #fff; padding: 20px; font-size: 13px; color: #64748b; text-align: center; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <a class="brand" href="https://scrubsheet.bond/">ScrubSheet</a>
+        <span class="badge">0 KB UPLOADED · LOCAL ONLY</span>
+      </div>
+    </header>
+    <main class="wrap">
+      <h1>How to Scrub JSON Payloads for Claude, ChatGPT &amp; DeepSeek</h1>
+      <p>
+        Debugging webhooks and REST API responses with AI coding assistants is fast — until a JSON payload includes customer emails, IP addresses, or live Bearer tokens.
+      </p>
+      <pre><code>// Safe to paste into Claude / ChatGPT / DeepSeek
+[
+  {
+    "user_id": "U-42",
+    "email": "<span class="token">&lt;&lt;EMAIL_001&gt;&gt;</span>",
+    "ip": "<span class="token">&lt;&lt;IP_001&gt;&gt;</span>",
+    "auth": "<span class="token">&lt;&lt;API_KEY_001&gt;&gt;</span>"
+  }
+]</code></pre>
+      <h2>Preserve Schema &amp; Export Clean JSON</h2>
+      <p>
+        ScrubSheet automatically detects JSON arrays, renders them in a table view where you can drop sensitive keys completely, applies deterministic tokens or partial masks, and exports valid JSON back out in one click.
+      </p>
+      <div class="cta">
+        <h2 style="margin-top:0">Sanitize JSON Arrays Locally</h2>
+        <p style="margin-bottom:8px">Zero backend. Free up to 50 records. First 10 Pro buyers get lifetime unlimited rows &amp; Vault Map restore for $9 with code <strong>FIRST10</strong>.</p>
+        <a class="btn" href="https://scrubsheet.bond/#workbench">Open JSON Scrubber →</a>
+      </div>
+    </main>
+    <footer>ScrubSheet · 100% client-side privacy utility · <a href="https://scrubsheet.bond/" style="color:#0f172a">scrubsheet.bond</a></footer>
+  </body>
+</html>
