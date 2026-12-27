@@ -59,7 +59,12 @@
       ],
       "canonical_url": "https://scrubsheet.bond/guides/remove-api-keys-from-logs.html",
       "body_markdown": "Before pasting a stack trace into Slack, a GitHub Issue, or an AI coding assistant, check for high-entropy secrets.\n\nThe most common accidental leaks in server logs are:\n- OpenAI / Anthropic keys (`sk-proj-...`, `sk-ant-...`)\n- GitHub tokens (`ghp_...`, `github_pat_...`)\n- AWS Access Keys (`AKIA[0-9A-Z]{16}`)\n- Stripe keys (`sk_live_...`, `rk_live_...`)\n- Slack tokens (`xoxb-...`)\n- JWTs (`eyJ...`) and `Authorization: Bearer ...` headers\n\nI built a static browser utility ([ScrubSheet](https://scrubsheet.bond/guides/remove-api-keys-from-logs.html)) that catches all of these — plus IPv4s and emails — completely offline inside your browser memory, with zero server uploads.\n\nFree up to 50 lines with a built-in synthetic API log sample you can test in one click. First 10 Pro buyers get lifetime access for `$9` with code `FIRST10`.",
-      "published_channels": {}
+      "published_channels": {
+        "devto": {
+          "url": "https://dev.to/nb_plus/how-to-strip-openai-github-aws-stripe-keys-from-debug-logs-locally-57jd",
+          "at": "2026-12-27T18:44:34.396371Z"
+        }
+      }
     },
     {
       "id": "art-gdpr-zero-subprocessor-csv",
