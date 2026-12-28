@@ -77,7 +77,12 @@
       ],
       "canonical_url": "https://scrubsheet.bond/guides/gdpr-csv-cleaner-browser.html",
       "body_markdown": "Every time a team uploads a customer CSV to a random \"free online CSV cleaner,\" they quietly create a new sub-processor risk under GDPR Article 5 and Article 28.\n\nA client-side, local-first utility solves the problem structurally:\n- Zero server storage\n- Zero data transfer logs\n- Zero DPA negotiation needed for internal cleanup\n\nWith [ScrubSheet](https://scrubsheet.bond/guides/gdpr-csv-cleaner-browser.html), you can select the **GDPR Export** preset, trim whitespace, drop empty rows, deduplicate exact records, hide full-name columns, and download a clean CSV — all in browser RAM.\n\nTry it free (50 rows, no signup) or grab lifetime Pro for `$9` with launch code `FIRST10`.",
-      "published_channels": {}
+      "published_channels": {
+        "devto": {
+          "url": "https://dev.to/nb_plus/gdpr-data-minimization-without-adding-another-cloud-sub-processor-586j",
+          "at": "2026-12-28T23:41:07.389864Z"
+        }
+      }
     },
     {
       "id": "art-json-sanitize-claude-deepseek",
