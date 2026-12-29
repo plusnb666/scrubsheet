@@ -95,7 +95,12 @@
       ],
       "canonical_url": "https://scrubsheet.bond/guides/scrub-json-for-claude-deepseek.html",
       "body_markdown": "REST API responses and webhook payloads are packed with PII: user emails, phone numbers, client IPs, JWTs, and Bearer headers.\n\nInstead of hand-editing 80 lines of JSON before asking Claude or DeepSeek to debug a bug, paste the JSON array into a browser-side scrubber that:\n1. Detects JSON array schema automatically\n2. Lets you exclude sensitive keys like `password_hash` or `full_name`\n3. Replaces PII with consistent tokens (`<<EMAIL_001>>`, `<<IP_001>>`, `<<API_KEY_001>>`)\n4. Exports valid, formatted JSON ready to paste.\n\nTry the workflow locally at [ScrubSheet](https://scrubsheet.bond/guides/scrub-json-for-claude-deepseek.html). First 10 Pro buyers get unlimited rows + custom regex for `$9` using code `FIRST10`.",
-      "published_channels": {}
+      "published_channels": {
+        "devto": {
+          "url": "https://dev.to/nb_plus/sanitizing-json-api-responses-before-pasting-into-claude-or-deepseek-44i",
+          "at": "2026-12-29T21:04:59.088834Z"
+        }
+      }
     },
     {
       "id": "art-hr-payroll-local-anonymize",
