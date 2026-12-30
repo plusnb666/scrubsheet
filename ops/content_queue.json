@@ -113,7 +113,12 @@
       ],
       "canonical_url": "https://scrubsheet.bond/guides/scrub-hr-payroll-spreadsheet-locally.html",
       "body_markdown": "HR and finance analysts love summarizing compensation bands, attrition, and department costs with AI — but payroll spreadsheets contain the most sensitive data in any company: SSNs, national IDs, mobile numbers, emails, and bank card numbers.\n\n### Practical Checklist\n- Drop employee `name` and `home_address` columns completely.\n- Mask or tokenize emails, phones, SSNs, and 18-digit national IDs using checksum verification.\n- Run the cleanup locally inside the browser so payroll never touches a third-party cloud.\n\nTry the built-in bilingual HR sample dataset at [ScrubSheet](https://scrubsheet.bond/guides/scrub-hr-payroll-spreadsheet-locally.html). Launch offer: `$9` lifetime Pro w/ code `FIRST10`.",
-      "published_channels": {}
+      "published_channels": {
+        "devto": {
+          "url": "https://dev.to/nb_plus/how-hr-finance-teams-anonymize-payroll-csvs-before-using-ai-18ii",
+          "at": "2026-12-30T20:35:08.724990Z"
+        }
+      }
     },
     {
       "id": "art-rfc4180-csv-parsing-js",
