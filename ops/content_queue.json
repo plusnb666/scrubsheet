@@ -131,7 +131,12 @@
       ],
       "canonical_url": "https://scrubsheet.bond/",
       "body_markdown": "Almost every quick CSV script starts with `line.split(',')` — and breaks the moment a customer note contains a comma, an escaped quote (`\"\"`), or an embedded newline.\n\nWhen writing [ScrubSheet](https://scrubsheet.bond)'s zero-dependency browser CSV engine, a tiny 50-line RFC-4180 state machine handled:\n- Quoted fields containing commas\n- Escaped double quotes inside quoted strings\n- Embedded `\\n` and `\\r\\n` newlines inside cells\n- Automatic CSV vs TSV delimiter detection\n\nKeeping the parser pure TypeScript with zero heavy dependencies keeps the bundle tiny and blazing fast on large local spreadsheets.\n\nCheck out the live app at [https://scrubsheet.bond](https://scrubsheet.bond).",
-      "published_channels": {}
+      "published_channels": {
+        "devto": {
+          "url": "https://dev.to/nb_plus/why-stringsplit-fails-on-real-csvs-and-a-clean-rfc-4180-parser-in-typescript-1m4g",
+          "at": "2026-12-31T20:48:41.675509Z"
+        }
+      }
     },
     {
       "id": "art-overlapping-regex-sanitization",
